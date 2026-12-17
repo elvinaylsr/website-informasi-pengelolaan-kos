@@ -25,3 +25,12 @@ body.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);plac
 .demo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gx);border-radius:9px;padding:8px 12px}
 .demo-row code{font-size:12.5px}.demo small{color:var(--mu)}
 @media(max-width:760px){.auth-card{grid-template-columns:minmax(0,1fr)}.auth-side{padding:22px}.auth-side ul{display:none}.auth-main{padding:24px 20px}.demo-row{flex-direction:column;align-items:flex-start}.bar-top .who{display:none}}
+/* Merapikan tata letak halaman login */
+body.auth{background:linear-gradient(160deg,var(--gl),var(--bg) 60%)}
+body.auth .auth-card{width:min(920px,100%);border-radius:20px;box-shadow:0 18px 45px rgba(39,49,42,.12)}
+body.auth .auth-side{justify-content:center;padding:44px 38px;gap:16px}
+body.auth .auth-main{padding:42px 40px}
+body.auth .auth-main h1{font-size:25px;line-height:1.25}
+body.auth .sub{margin:6px 0 22px}
+body.auth .auth-main form{gap:16px}
+@media(max-width:760px){body.auth{padding:12px}body.auth .auth-side{padding:24px 22px;gap:10px}body.auth .auth-main{padding:26px 20px}}
