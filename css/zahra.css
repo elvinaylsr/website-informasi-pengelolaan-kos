@@ -29,3 +29,7 @@ body[data-page="penghuni"] td .badge{padding:4px 12px}
 /* Merapikan tampilan halaman pembayaran */
 body[data-page="bayar"] .top{border-bottom:1px solid var(--bd);padding-bottom:14px}
 body[data-page="bayar"] .cards{gap:16px}
+
+/* Memperbaiki tabel pembayaran */
+body[data-page="bayar"] th,body[data-page="bayar"] td{padding:14px 16px}
+body[data-page="bayar"] tbody tr:nth-child(even){background:var(--gx)}
