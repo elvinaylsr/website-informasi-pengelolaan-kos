@@ -33,3 +33,7 @@ body[data-page="bayar"] .cards{gap:16px}
 /* Memperbaiki tabel pembayaran */
 body[data-page="bayar"] th,body[data-page="bayar"] td{padding:14px 16px}
 body[data-page="bayar"] tbody tr:nth-child(even){background:var(--gx)}
+
+/* Memperjelas warna status pembayaran */
+body[data-page="bayar"] .badge.b-ok{background:#dcfce7;color:#166534}
+body[data-page="bayar"] .badge.b-warn{background:#fef3c7;color:#92400e}
