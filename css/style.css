@@ -94,3 +94,12 @@ td,.badge{white-space:nowrap}
 
 /* Tinggi dua kartu bawah dibuat sama */
 .split{align-items:stretch}
+
+/* Kotak kamar: ada titik status & kamar kosong lebih jelas */
+.room{position:relative;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.room b{font-size:15px}
+.room::before{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--bd)}
+.room.ok::before{background:#16a34a}
+.room.warn::before{background:#d97706}
+.room:not(.ok):not(.warn){border-style:dashed}
+.room:not(.ok):not(.warn)::before{background:#94a3b8}
