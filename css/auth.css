@@ -34,3 +34,7 @@ body.auth .auth-main h1{font-size:25px;line-height:1.25}
 body.auth .sub{margin:6px 0 22px}
 body.auth .auth-main form{gap:16px}
 @media(max-width:760px){body.auth{padding:12px}body.auth .auth-side{padding:24px 22px;gap:10px}body.auth .auth-main{padding:26px 20px}}
+/* Memperbaiki tampilan kolom email */
+body.auth input[name="email"]{padding:12px 14px;border-radius:10px;background:var(--gx)}
+body.auth input[name="email"]:hover{border-color:var(--g)}
+body.auth input[name="email"]:focus{background:#fff;outline:3px solid var(--gl)}
