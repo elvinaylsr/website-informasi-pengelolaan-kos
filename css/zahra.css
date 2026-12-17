@@ -18,3 +18,6 @@ body[data-page="penghuni"] .grid2{gap:16px}
 /* Memperbaiki formulir edit penyewa */
 body[data-page="penghuni"] .modal input,body[data-page="penghuni"] .modal select{padding:11px 12px;background:var(--gx)}
 body[data-page="penghuni"] .modal input:focus,body[data-page="penghuni"] .modal select:focus{background:#fff}
+
+/* Memperjelas konfirmasi hapus */
+body[data-page="penghuni"] .modal:has(.btn.danger){width:420px;border-top:5px solid var(--red)}
