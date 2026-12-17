@@ -25,3 +25,7 @@ body[data-page="penghuni"] .modal:has(.btn.danger){width:420px;border-top:5px so
 /* Merapikan informasi penyewa */
 body[data-page="penghuni"] td b{font-size:14.5px}
 body[data-page="penghuni"] td .badge{padding:4px 12px}
+
+/* Merapikan tampilan halaman pembayaran */
+body[data-page="bayar"] .top{border-bottom:1px solid var(--bd);padding-bottom:14px}
+body[data-page="bayar"] .cards{gap:16px}
