@@ -1,4 +1,6 @@
-/* Style tambahan khusus login & dashboard simulasi (file baru; style.css tidak diubah). Memakai variabel warna dari style.css. */
+/* Style tambahan khusus login & dashboard simulasi (style.css tidak diubah). Memakai variabel warna dari style.css. */
+
+/* ===== Dashboard simulasi (tidak diubah) ===== */
 .bar-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;background:#fff;border-bottom:1px solid var(--bd)}
 .bar-top .brand{padding:0;font-size:17px}.bar-top .sp{flex:1}
 .bar-top .who{display:flex;flex-direction:column;line-height:1.25;text-align:right}.bar-top .who small{color:var(--mu)}
@@ -9,55 +11,107 @@
 .wrap h1{font-size:22px}.wrap .lead{color:var(--mu);margin:2px 0 20px}
 .bar{height:7px;border-radius:99px;background:var(--gl);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--g)}
 .mini{width:auto;padding:5px 8px}
-body.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px}
-.auth-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(880px,100%);background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
-.auth-side{background:var(--g);color:#fff;padding:34px 30px;display:flex;flex-direction:column;gap:14px}
-.auth-side .brand{padding:0 0 18px;color:#fff}.auth-side h2{font-size:22px;line-height:1.25}.auth-side p,.auth-side li{opacity:.92}
-.auth-side ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
-.auth-main{padding:32px 30px}.auth-main h1{font-size:22px}.sub{color:var(--mu);margin:2px 0 16px}
-.auth-main form{display:flex;flex-direction:column;gap:14px}
-.pw{position:relative}.pw input{padding-right:78px}.pw .icon-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:12.5px}
-.alt{text-align:center;font-size:12.5px;color:var(--mu);margin-top:14px}.alt a{color:var(--gd);text-decoration:underline}
-.btn.block{width:100%;justify-content:center;padding:10px}
-.alert{border-radius:9px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
-.alert.err{background:#f6e4e1;color:var(--red)}.alert.ok{background:var(--gl);color:var(--gd)}.alert.info{background:#faf3e3;color:var(--amb)}
-.demo{margin-top:20px;border-top:1px dashed var(--bd);padding-top:14px;display:flex;flex-direction:column;gap:8px}
-.demo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gx);border-radius:9px;padding:8px 12px}
-.demo-row code{font-size:12.5px}.demo small{color:var(--mu)}
-@media(max-width:760px){.auth-card{grid-template-columns:minmax(0,1fr)}.auth-side{padding:22px}.auth-side ul{display:none}.auth-main{padding:24px 20px}.demo-row{flex-direction:column;align-items:flex-start}.bar-top .who{display:none}}
-/* Merapikan tata letak halaman login */
-body.auth{background:linear-gradient(160deg,var(--gl),var(--bg) 60%)}
-body.auth .auth-card{width:min(920px,100%);border-radius:20px;box-shadow:0 18px 45px rgba(39,49,42,.12)}
-body.auth .auth-side{justify-content:center;padding:44px 38px;gap:16px}
-body.auth .auth-main{padding:42px 40px}
-body.auth .auth-main h1{font-size:25px;line-height:1.25}
-body.auth .sub{margin:6px 0 22px}
-body.auth .auth-main form{gap:16px}
-@media(max-width:760px){body.auth{padding:12px}body.auth .auth-side{padding:24px 22px;gap:10px}body.auth .auth-main{padding:26px 20px}}
-/* Memperbaiki tampilan kolom email */
-body.auth input[name="email"]{padding:12px 14px;border-radius:10px;background:var(--gx)}
-body.auth input[name="email"]:hover{border-color:var(--g)}
-body.auth input[name="email"]:focus{background:#fff;outline:3px solid var(--gl)}
-/* Memperbaiki tampilan kolom password */
-body.auth input[name="password"]{padding:12px 78px 12px 14px;border-radius:10px;background:var(--gx)}
-body.auth input[name="password"]:hover{border-color:var(--g)}
-body.auth input[name="password"]:focus{background:#fff;outline:3px solid var(--gl)}
-/* Mempercantik tombol lihat password */
-body.auth #eye{color:var(--gd);font-weight:600;background:var(--gl);padding:5px 10px}
+.alert{border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:13.5px}
+.alert.err{background:#f6e4e1;color:var(--red);border:1px solid var(--red);border-left-width:5px;font-weight:600}
+.alert.ok{background:var(--gl);color:var(--gd)}.alert.info{background:#faf3e3;color:var(--amb)}
+@media(max-width:760px){.bar-top .who{display:none}}
 
-/* Memperbaiki tombol masuk */
-body.auth .btn.block{padding:13px;font-weight:600;border-radius:10px}
+/* ===== Halaman login ===== */
+body.auth{
+  --ink-g:#24473a;--link:#3f6b52;--btn:#4b7762;--btn-h:#3f6b52;
+  min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;
+  background:radial-gradient(circle at 10% 8%,#e4eee5,transparent 46%),radial-gradient(circle at 92% 94%,#dfebe1,transparent 44%),var(--bg);
+}
+.auth-card{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(1000px,100%);min-height:620px;
+  background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(31,58,45,.14);
+}
 
-/* Merapikan kotak akun simulasi */
-body.auth .demo-row{border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+/* Panel kiri */
+.auth-side{
+  position:relative;isolation:isolate;overflow:hidden;color:var(--ink-g);padding:40px 44px;
+  display:flex;flex-direction:column;background:linear-gradient(180deg,#bdd9c6,#b4d2bb);
+}
+.auth-side .brand{padding:0 0 26px;color:var(--ink-g);font-size:26px;font-weight:700;position:relative;z-index:1}
+.auth-side h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-bottom:12px;position:relative;z-index:1}
+.auth-side p{max-width:30ch;font-size:15px;color:#33503f;position:relative;z-index:1}
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene img{
+  position:absolute;left:-4%;bottom:0;width:190%;max-width:none;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24%);mask-image:linear-gradient(to bottom,transparent 0,#000 24%);
+}
+.chip{
+  position:absolute;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:16px;
+  background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 8px 20px rgba(31,58,45,.14);color:var(--ink-g);
+}
+.chip svg{width:26px;height:26px;flex:none;color:var(--btn)}
+.chip small{display:block;font-size:12px;line-height:1.2;color:#476153}
+.chip b{display:block;font-size:17px;line-height:1.25}
+.chip.a{left:7%;top:50%;transform:rotate(-5deg)}
+.chip.b{right:7%;top:42%;transform:rotate(4deg)}
+.chip.c{left:7%;bottom:8%;transform:rotate(-5deg)}
 
-/* Memperjelas pesan jika login salah */
-body.auth .alert.err{border:1px solid var(--red);border-left-width:5px;font-weight:600}
+/* Panel kanan */
+.auth-main{padding:56px 56px 40px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.auth-main h1{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#1d3a2d}
+.sub{color:#4a5e52;font-size:15px;margin:6px 0 24px}
+.auth-main form{display:flex;flex-direction:column;gap:18px}
+.auth-main .fld span{font-size:12px;letter-spacing:.04em;color:#2a3f33}
 
-/* Login: latar gradasi & panel samping */
-body.auth{background:radial-gradient(circle at 20% 10%,var(--gl),transparent 45%),radial-gradient(circle at 90% 90%,var(--gx),transparent 40%),var(--bg)}
-.auth-card{box-shadow:0 20px 50px rgba(16,24,40,.10)}
-.auth-side{background:linear-gradient(160deg,var(--g),var(--gd))}
-.auth-side h2{font-size:24px}
-.auth-side li::marker{color:#fff}
-.auth-main .btn.block{font-weight:600;padding:12px;box-shadow:0 4px 12px rgba(16,24,40,.15)}
+.ipt{position:relative}
+.ipt .lead{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#6f8a7b;pointer-events:none}
+body.auth .ipt input{
+  width:100%;height:50px;padding:0 50px 0 48px;border-radius:999px;border:1px solid var(--bd);
+  background:var(--gx);box-shadow:0 1px 2px rgba(31,58,45,.06);font-size:15px;
+}
+body.auth .ipt input:hover{border-color:var(--g)}
+body.auth .ipt input:focus{background:#fff;border-color:var(--g);outline:3px solid var(--gl)}
+.eye{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#6f8a7b;cursor:pointer}
+.eye:hover{background:var(--gl);color:var(--gd)}
+.eye svg{width:20px;height:20px}
+.eye .i-open{display:none}.eye.on .i-open{display:block}.eye.on .i-closed{display:none}
+
+.opts{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer}
+body.auth .check input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--btn)}
+.opts a{color:var(--link);font-weight:500}.opts a:hover{text-decoration:underline}
+
+body.auth .btn.block{
+  width:100%;height:52px;justify-content:center;gap:10px;border-radius:999px;background:var(--btn);border-color:var(--btn);
+  font-size:16px;font-weight:600;box-shadow:0 6px 16px rgba(63,107,82,.28);
+}
+body.auth .btn.block:hover{background:var(--btn-h);border-color:var(--btn-h)}
+.btn.block svg{width:20px;height:20px}
+body.auth :focus-visible{outline:3px solid var(--link);outline-offset:2px}
+
+.or{display:flex;align-items:center;gap:14px;color:var(--mu);font-size:13px;margin:20px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--bd)}
+.admin{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:var(--gl);color:var(--ink-g);transition:background .15s}
+.admin:hover{background:#dde8dc}
+.admin>svg:first-child{width:30px;height:30px;flex:none;color:var(--btn)}
+.admin>svg:last-child{width:20px;height:20px;flex:none}
+.admin span{flex:1;min-width:0}
+.admin b{display:block;font-size:15px}
+.admin small{color:#4a5e52;font-size:13px}
+
+/* Akun simulasi: dibuat tenang, terlipat di bawah */
+.demo{margin-top:18px}
+.demo summary{cursor:pointer;color:var(--mu);font-size:13px;width:max-content}
+.demo summary:hover{color:var(--ink-g)}
+.demo-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.demo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.demo-row code{font-size:12.5px;overflow-wrap:anywhere}
+.demo small{color:var(--mu);display:block}
+
+@media(max-width:760px){
+  body.auth{padding:12px;place-items:start center}
+  .auth-card{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:20px}
+  .auth-side{padding:24px 22px 26px}
+  .auth-side .brand{padding-bottom:16px}
+  .auth-side h2{font-size:28px}
+  .scene{display:none}
+  .auth-main{padding:28px 22px 26px}
+  .auth-main h1{font-size:26px}
+  .demo-row{flex-direction:column;align-items:flex-start}
+}
