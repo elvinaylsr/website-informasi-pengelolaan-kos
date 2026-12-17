@@ -1,1 +1,4 @@
 /* Gaya halaman penghuni dan pembayaran */
+
+/* Merapikan tampilan halaman penyewa */
+body[data-page="penghuni"] .top{border-bottom:1px solid var(--bd);padding-bottom:14px}
