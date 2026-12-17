@@ -168,3 +168,43 @@ input,select,textarea{padding:10px 12px;border-radius:10px}
 .modal{border-radius:16px;box-shadow:0 24px 60px rgba(16,24,40,.25)}
 .toast{border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,.25)}
 
+/* ===== Perbaikan tampilan HP ===== */
+@media (max-width: 860px) {
+  /* Sidebar jangan terlalu lebar di layar kecil */
+  aside { width: 260px; max-width: 85vw; }
+
+  /* Judul halaman & toolbar boleh turun baris */
+  .top { flex-wrap: wrap; }
+  .toolbar { flex-wrap: wrap; }
+  .toolbar .btn { flex: none; }
+
+  /* Foto jangan keluar layar */
+  .photo img { width: 100%; max-width: 100%; height: auto; aspect-ratio: 200 / 130; }
+
+  /* Detail (dl) lebih hemat tempat */
+  dl { grid-template-columns: 100px 1fr; }
+  dd { overflow-wrap: anywhere; }
+
+  /* Kartu statistik: angka besar jangan meluber */
+  .stat { padding: 14px; min-width: 0; }
+  .stat b { font-size: 20px; overflow-wrap: anywhere; }
+  .stat small { font-size: 11px; }
+
+  /* Modal & toast */
+  .overlay { padding: 10px; }
+  .toast { max-width: calc(100vw - 28px); text-align: center; }
+
+  /* Tombol ikon lebih gampang disentuh */
+  .icon-btn { padding: 9px; }
+}
+
+@media (max-width: 480px) {
+  /* Cegah iPhone auto-zoom saat ketuk input (harus minimal 16px) */
+  input, select, textarea { font-size: 16px; }
+
+  .pad { padding: 16px; }
+  .top h1 { font-size: 19px; }
+  .rooms { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
+  .mf { flex-wrap: wrap; }
+  .mf .btn { flex: 1; justify-content: center; }
+}
