@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 :root{--g:#56856f;--gd:#5f7d63;--gl:#e9efe8;--gx:#f4f7f3;--tx:#27312a;--mu:#6b776e;--bd:#e4e9e3;--bg:#f7f9f6;--red:#b85c52;--amb:#a97c2c}
 *{box-sizing:border-box;margin:0}
 body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg)}
@@ -124,3 +125,7 @@ tbody tr:hover{background:var(--gx)}
 .h2-link{display:flex;justify-content:space-between;align-items:center}
 .h2-link a{font-size:13px;font-weight:500;color:var(--gd)}
 .h2-link a:hover{text-decoration:underline}
+
+/* Font Inter */
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}
