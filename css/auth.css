@@ -50,3 +50,6 @@ body.auth .btn.block{padding:13px;font-weight:600;border-radius:10px}
 
 /* Merapikan kotak akun simulasi */
 body.auth .demo-row{border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+
+/* Memperjelas pesan jika login salah */
+body.auth .alert.err{border:1px solid var(--red);border-left-width:5px;font-weight:600}
