@@ -85,3 +85,9 @@ td,.badge{white-space:nowrap}
 .stat .ico{width:44px;height:44px;border-radius:12px}
 .stat b{font-size:22px}
 
+/* Ikon statistik beda warna tiap kartu */
+.cards .stat:nth-child(1) .ico{background:#e6eefd;color:#2563eb}
+.cards .stat:nth-child(2) .ico{background:#e3f5ea;color:#16a34a}
+.cards .stat:nth-child(3) .ico{background:#fdf0dc;color:#d97706}
+.cards .stat:nth-child(4) .ico{background:#eceafd;color:#4f46e5}
+.cards .stat:nth-child(5) .ico{background:#fde8ee;color:#e11d48}
