@@ -103,3 +103,7 @@ td,.badge{white-space:nowrap}
 .room.warn::before{background:#d97706}
 .room:not(.ok):not(.warn){border-style:dashed}
 .room:not(.ok):not(.warn)::before{background:#94a3b8}
+
+/* Menu sidebar aktif punya garis penanda */
+nav a{transition:background .15s,color .15s}
+nav a.on{box-shadow:inset 3px 0 0 var(--g)}
