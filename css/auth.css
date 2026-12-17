@@ -53,3 +53,11 @@ body.auth .demo-row{border:1px solid var(--bd);border-radius:12px;padding:12px 1
 
 /* Memperjelas pesan jika login salah */
 body.auth .alert.err{border:1px solid var(--red);border-left-width:5px;font-weight:600}
+
+/* Login: latar gradasi & panel samping */
+body.auth{background:radial-gradient(circle at 20% 10%,var(--gl),transparent 45%),radial-gradient(circle at 90% 90%,var(--gx),transparent 40%),var(--bg)}
+.auth-card{box-shadow:0 20px 50px rgba(16,24,40,.10)}
+.auth-side{background:linear-gradient(160deg,var(--g),var(--gd))}
+.auth-side h2{font-size:24px}
+.auth-side li::marker{color:#fff}
+.auth-main .btn.block{font-weight:600;padding:12px;box-shadow:0 4px 12px rgba(16,24,40,.15)}
