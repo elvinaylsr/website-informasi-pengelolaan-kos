@@ -42,3 +42,6 @@ body[data-page="bayar"] .badge.b-warn{background:#fef3c7;color:#92400e}
 body[data-page="bayar"] .modal{border-radius:18px}
 body[data-page="bayar"] .grid2{gap:16px}
 body[data-page="bayar"] .modal input,body[data-page="bayar"] .modal select{padding:11px 12px}
+
+/* Memperbaiki tampilan halaman di HP */
+@media(max-width:600px){body[data-page="penghuni"] .toolbar,body[data-page="bayar"] .toolbar{flex-direction:column}body[data-page="penghuni"] #add,body[data-page="bayar"] #add{justify-content:center}body[data-page="penghuni"] th,body[data-page="penghuni"] td,body[data-page="bayar"] th,body[data-page="bayar"] td{padding:10px}}
