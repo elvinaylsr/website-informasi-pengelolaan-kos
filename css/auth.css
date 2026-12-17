@@ -44,3 +44,6 @@ body.auth input[name="password"]:hover{border-color:var(--g)}
 body.auth input[name="password"]:focus{background:#fff;outline:3px solid var(--gl)}
 /* Mempercantik tombol lihat password */
 body.auth #eye{color:var(--gd);font-weight:600;background:var(--gl);padding:5px 10px}
+
+/* Memperbaiki tombol masuk */
+body.auth .btn.block{padding:13px;font-weight:600;border-radius:10px}
