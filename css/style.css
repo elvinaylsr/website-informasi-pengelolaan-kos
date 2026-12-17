@@ -135,3 +135,13 @@ h1,h2,h3{letter-spacing:-.01em}
 .stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g);opacity:.85}
 .stat b{font-size:24px;font-weight:700}
 .stat small{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+
+/* Sidebar */
+aside{box-shadow:2px 0 12px rgba(16,24,40,.04)}
+.brand{font-size:19px}
+.brand img{border-radius:10px}
+nav{gap:4px}
+nav a{padding:10px 14px;border-radius:10px;font-weight:500}
+nav a.on{background:var(--g);color:#fff;box-shadow:0 4px 10px rgba(16,24,40,.15)}
+nav a.on .ic{color:#fff}
+.me{background:var(--gx);border-radius:12px;border-top:0;padding:12px;margin:0 2px}
