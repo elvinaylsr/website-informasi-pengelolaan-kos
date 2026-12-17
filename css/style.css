@@ -107,3 +107,7 @@ td,.badge{white-space:nowrap}
 /* Menu sidebar aktif punya garis penanda */
 nav a{transition:background .15s,color .15s}
 nav a.on{box-shadow:inset 3px 0 0 var(--g)}
+
+/* Tabel: baris bisa di-hover */
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--gx)}
