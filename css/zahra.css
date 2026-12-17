@@ -2,3 +2,7 @@
 
 /* Merapikan tampilan halaman penyewa */
 body[data-page="penghuni"] .top{border-bottom:1px solid var(--bd);padding-bottom:14px}
+
+/* Merapikan tabel data penyewa */
+body[data-page="penghuni"] th,body[data-page="penghuni"] td{padding:14px 16px}
+body[data-page="penghuni"] tbody tr:nth-child(even){background:var(--gx)}
