@@ -159,3 +159,12 @@ td b{font-weight:600}
 .room{padding:16px 8px;border-radius:12px;font-size:15px}
 .room b{display:block;font-size:17px;margin-bottom:2px}
 .room small{font-size:12px}
+
+/* Form & tombol */
+input,select,textarea{padding:10px 12px;border-radius:10px}
+.btn{padding:9px 16px;border-radius:10px;font-weight:500}
+.btn.danger:hover{filter:brightness(.92)}
+.fld span{text-transform:uppercase;letter-spacing:.03em;font-size:11.5px}
+.modal{border-radius:16px;box-shadow:0 24px 60px rgba(16,24,40,.25)}
+.toast{border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,.25)}
+
