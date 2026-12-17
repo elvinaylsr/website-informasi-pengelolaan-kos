@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk Admin · KosKu</title>
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/auth.css">
+<script src="../js/auth.js" data-guard="guest"></script>
+</head>
+<body class="auth" data-role="admin">
+<div class="auth-card">
+  <section class="auth-side">
+    <a class="brand" href="login.html"><img src="../assets/img/logo.svg" alt="" width="36" height="36"><span>KosKu</span></a>
+    <h2>Panel Admin KosKu</h2><p>Area khusus pengelola sistem KosKu.</p><ul><li>Pantau seluruh pemilik kos</li><li>Kelola status akun pemilik</li><li>Lihat tingkat hunian keseluruhan</li></ul>
+  </section>
+  <section class="auth-main">
+    <h1>Masuk Admin</h1>
+    <p class="sub">Halaman ini khusus untuk akun Admin.</p>
+    <div id="msg" class="alert" hidden role="alert"></div>
+    <form id="f" novalidate>
+      <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="username" placeholder="nama@email.com" required></label>
+      <label class="fld"><span>Password</span>
+        <div class="pw"><input name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+        <button type="button" class="icon-btn" id="eye" aria-label="Tampilkan password">Lihat</button></div>
+      </label>
+      <button class="btn block" type="submit">Masuk</button>
+    </form>
+    <div class="demo">
+      <b>Akun simulasi untuk pengujian</b>
+      <div id="demo"></div>
+      <small>Hanya simulasi tanpa backend. Status login tersimpan di sessionStorage dan hilang saat tab ditutup.</small>
+    </div>
+    <p class="alt"><a href="../index.html">&larr; Kembali ke login Pemilik Kos</a></p>
+  </section>
+</div>
+<script src="../js/login.js"></script>
+</body>
+</html>

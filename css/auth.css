@@ -1,0 +1,27 @@
+/* Style tambahan khusus login & dashboard simulasi (file baru; style.css tidak diubah). Memakai variabel warna dari style.css. */
+.bar-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;background:#fff;border-bottom:1px solid var(--bd)}
+.bar-top .brand{padding:0;font-size:17px}.bar-top .sp{flex:1}
+.bar-top .who{display:flex;flex-direction:column;line-height:1.25;text-align:right}.bar-top .who small{color:var(--mu)}
+.role-tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--gl);color:var(--gd)}
+.role-tag.admin{background:#27312a;color:#fff}
+.frame{display:block;width:100%;height:calc(100vh - 56px);border:0;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 40px}
+.wrap h1{font-size:22px}.wrap .lead{color:var(--mu);margin:2px 0 20px}
+.bar{height:7px;border-radius:99px;background:var(--gl);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--g)}
+.mini{width:auto;padding:5px 8px}
+body.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px}
+.auth-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(880px,100%);background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.auth-side{background:var(--g);color:#fff;padding:34px 30px;display:flex;flex-direction:column;gap:14px}
+.auth-side .brand{padding:0 0 18px;color:#fff}.auth-side h2{font-size:22px;line-height:1.25}.auth-side p,.auth-side li{opacity:.92}
+.auth-side ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.auth-main{padding:32px 30px}.auth-main h1{font-size:22px}.sub{color:var(--mu);margin:2px 0 16px}
+.auth-main form{display:flex;flex-direction:column;gap:14px}
+.pw{position:relative}.pw input{padding-right:78px}.pw .icon-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:12.5px}
+.alt{text-align:center;font-size:12.5px;color:var(--mu);margin-top:14px}.alt a{color:var(--gd);text-decoration:underline}
+.btn.block{width:100%;justify-content:center;padding:10px}
+.alert{border-radius:9px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
+.alert.err{background:#f6e4e1;color:var(--red)}.alert.ok{background:var(--gl);color:var(--gd)}.alert.info{background:#faf3e3;color:var(--amb)}
+.demo{margin-top:20px;border-top:1px dashed var(--bd);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.demo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gx);border-radius:9px;padding:8px 12px}
+.demo-row code{font-size:12.5px}.demo small{color:var(--mu)}
+@media(max-width:760px){.auth-card{grid-template-columns:minmax(0,1fr)}.auth-side{padding:22px}.auth-side ul{display:none}.auth-main{padding:24px 20px}.demo-row{flex-direction:column;align-items:flex-start}.bar-top .who{display:none}}
