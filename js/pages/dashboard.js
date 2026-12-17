@@ -16,7 +16,7 @@
     '<div class="card pad" style="margin-bottom:20px"><b>Okupansi Kamar</b> <span class="hint">' + terisi + ' dari ' + kamar.length + ' kamar terisi (' + persen + '%)</span><div class="bar" style="margin-top:10px"><i style="width:' + persen + '%"></i></div></div>' +
     '<div class="split"><div class="card"><h2>Status Kamar</h2><div class="rooms">' +
     kamar.map((k, i) => '<a href="pages/kamar.html" class="room ' + (st[i] === 'Terisi' ? 'ok' : st[i] === 'Perawatan' ? 'warn' : '') + '"><b>' + K.esc(k.nomor) + '</b><small>' + st[i] + '</small></a>').join('') +
-    '</div></div><div class="card"><h2>Pembayaran Terbaru</h2><div class="table-wrap"><table><thead><tr><th>Penghuni</th><th>Tanggal</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>' +
+    '</div></div><div class="card"><h2 class="h2-link">Pembayaran Terbaru <a href="pages/pembayaran.html">Lihat semua</a></h2><div class="table-wrap"><table><thead><tr><th>Penghuni</th><th>Tanggal</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>' +
     (recent.length ? recent.map(b => '<tr><td>' + nama(b) + '</td><td>' + K.tgl(b.tanggal) + '</td><td>' + K.rupiah(b.jumlah) + '</td><td>' + K.badge(b.status) + '</td></tr>').join('') : '<tr><td colspan="4" class="empty">Belum ada pembayaran.</td></tr>') +
     '</tbody></table></div></div></div>';
 })();

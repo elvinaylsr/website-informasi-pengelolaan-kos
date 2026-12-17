@@ -119,3 +119,8 @@ tbody tr:hover{background:var(--gx)}
 /* Progress bar okupansi */
 .bar{height:8px;border-radius:99px;background:var(--gl);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+
+/* Judul kartu dengan link */
+.h2-link{display:flex;justify-content:space-between;align-items:center}
+.h2-link a{font-size:13px;font-weight:500;color:var(--gd)}
+.h2-link a:hover{text-decoration:underline}
