@@ -21,3 +21,7 @@ body[data-page="penghuni"] .modal input:focus,body[data-page="penghuni"] .modal 
 
 /* Memperjelas konfirmasi hapus */
 body[data-page="penghuni"] .modal:has(.btn.danger){width:420px;border-top:5px solid var(--red)}
+
+/* Merapikan informasi penyewa */
+body[data-page="penghuni"] td b{font-size:14.5px}
+body[data-page="penghuni"] td .badge{padding:4px 12px}
