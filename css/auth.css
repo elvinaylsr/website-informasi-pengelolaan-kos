@@ -38,3 +38,7 @@ body.auth .auth-main form{gap:16px}
 body.auth input[name="email"]{padding:12px 14px;border-radius:10px;background:var(--gx)}
 body.auth input[name="email"]:hover{border-color:var(--g)}
 body.auth input[name="email"]:focus{background:#fff;outline:3px solid var(--gl)}
+/* Memperbaiki tampilan kolom password */
+body.auth input[name="password"]{padding:12px 78px 12px 14px;border-radius:10px;background:var(--gx)}
+body.auth input[name="password"]:hover{border-color:var(--g)}
+body.auth input[name="password"]:focus{background:#fff;outline:3px solid var(--gl)}
