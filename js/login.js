@@ -19,6 +19,9 @@
     if (saved) { f.elements.email.value = saved; f.elements.remember.checked = true; }
   } catch (e) { /* penyimpanan diblokir: abaikan */ }
 
+  /* Fokus otomatis: ke kolom email, atau langsung ke password jika email sudah terisi dari "Ingat Saya". */
+  (f.elements.email.value ? f.elements.password : f.elements.email).focus();
+
   $('#demo').innerHTML = Auth.demo(role).map(a => '<div class="demo-row"><div><code>' + a.email + '</code> &middot; <code>' + a.password + '</code></div>' +
     '<button type="button" class="btn ghost" data-email="' + a.email + '" data-pw="' + a.password + '">Isi otomatis</button></div>').join('');
   $('#demo').onclick = e => {
