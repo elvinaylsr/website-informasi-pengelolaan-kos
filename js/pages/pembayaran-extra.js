@@ -77,6 +77,23 @@
     ring.innerHTML = '<span>Diterima per metode:</span>' + Object.keys(per).map(m => '<b class="chip-m">' + K.esc(m) + ' &middot; ' + K.rupiah(per[m]) + '</b>').join('');
   }
 
+  /* Tombol pengingat via WhatsApp untuk transaksi Belum Lunas (pesan sudah terisi otomatis). */
+  const noWa = hp => { const d = String(hp || '').replace(/\D/g, ''); return d.charAt(0) === '0' ? '62' + d.slice(1) : d; };
+  function tombolWa() {
+    const data = dataBayar(), sewa = DB.get('sewa'), ph = DB.get('penghuni'), kos = DB.get('profil').nama;
+    rows.querySelectorAll('tr').forEach(tr => {
+      const ubah = tr.querySelector('button[data-e]'), b = data.get(barisId(tr));
+      if (!ubah || !b || b.status !== 'Belum Lunas' || tr.querySelector('.wa')) return;
+      const s = sewa.find(x => x.id === b.sewaId) || {}, p = ph.find(x => x.id === s.penghuniId) || {};
+      if (!p.hp) return;
+      const pesan = 'Halo ' + p.nama + ', ini pengingat dari ' + kos + ': pembayaran kos periode ' + K.bulan(b.periode) + ' sebesar ' + K.rupiah(b.jumlah) + ' belum lunas. Mohon segera dilunasi. Terima kasih.';
+      const a = document.createElement('a');
+      a.className = 'icon-btn wa'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Kirim pengingat via WhatsApp'; a.textContent = 'WA';
+      a.href = 'https://wa.me/' + noWa(p.hp) + '?text=' + encodeURIComponent(pesan);
+      ubah.before(a);
+    });
+  }
+
   /* Penanda keterlambatan: transaksi Belum Lunas yang sudah lebih dari 7 hari dicatat. */
   const BATAS_HARI = 7;
   const selisihHari = tgl => Math.floor((new Date(K.today() + 'T00:00:00') - new Date(tgl + 'T00:00:00')) / 864e5);
@@ -90,7 +107,7 @@
     });
   }
 
-  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); }
+  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron();
 
