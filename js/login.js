@@ -31,6 +31,10 @@
   f.elements.password.addEventListener('keyup', cekCaps);
   f.elements.password.addEventListener('blur', () => { caps.style.display = 'none'; });
 
+  /* Sapaan menyesuaikan waktu setempat (pagi, siang, sore, malam). */
+  const jam = new Date().getHours(), judul = document.querySelector('h1');
+  if (judul && /^Selamat datang/.test(judul.textContent)) judul.textContent = 'Selamat ' + (jam < 4 ? 'malam' : jam < 11 ? 'pagi' : jam < 15 ? 'siang' : jam < 19 ? 'sore' : 'malam') + '!';
+
   $('#demo').innerHTML = Auth.demo(role).map(a => '<div class="demo-row"><div><code>' + a.email + '</code> &middot; <code>' + a.password + '</code></div>' +
     '<button type="button" class="btn ghost" data-email="' + a.email + '" data-pw="' + a.password + '">Isi otomatis</button></div>').join('');
   $('#demo').onclick = e => {
