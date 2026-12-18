@@ -58,12 +58,25 @@
   }
   cekKunci();
 
+  /* Pesan kesalahan muncul tepat di bawah kolom yang bermasalah, dan hilang saat kolom diketik ulang. */
+  function setErr(el, teks) {
+    const box = el.closest('.fld'); let s = box.querySelector('.fielderr');
+    if (!s) { s = document.createElement('small'); s.className = 'fielderr'; box.appendChild(s); }
+    s.textContent = teks; s.hidden = !teks;
+    if (teks) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  ['email', 'password'].forEach(n => f.elements[n].addEventListener('input', () => setErr(f.elements[n], '')));
+
   f.onsubmit = e => {
     e.preventDefault();
     if (cekKunci()) return;
     const email = f.elements.email.value.trim();
-    if (!email || !f.elements.password.value) return showMsg('Email dan password wajib diisi.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg('Format email tidak valid. Contoh: nama@email.com');
+    setErr(f.elements.email, ''); setErr(f.elements.password, ''); msg.hidden = true;
+    if (!email) setErr(f.elements.email, 'Email wajib diisi.');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) setErr(f.elements.email, 'Format email tidak valid. Contoh: nama@email.com');
+    if (!f.elements.password.value) setErr(f.elements.password, 'Password wajib diisi.');
+    const salah = f.querySelector('[aria-invalid="true"]');
+    if (salah) { salah.focus(); return; }
     const r = Auth.login(f.elements.email.value, f.elements.password.value, role);
     if (!r.ok) {
       const st = getFail(); st.n += 1;
