@@ -1,6 +1,12 @@
 (function () {
   'use strict';
   const sewaLabel = id => { const s = K.find('sewa', id), p = K.find('penghuni', s.penghuniId); return (p.nama || '-') + ' — Kamar ' + (K.find('kamar', p.kamarId).nomor || '-'); };
+  /* Peringatan (tidak memblokir): jumlah bayar berbeda dari harga kamar penghuni. Muncul setelah notifikasi simpan hilang. */
+  const hargaKamar = sewaId => { const s = K.find('sewa', sewaId), p = K.find('penghuni', s.penghuniId); return K.find('kamar', p.kamarId).harga || 0; };
+  const peringatiNominal = d => {
+    const harga = hargaKamar(d.sewaId);
+    if (harga && d.jumlah !== harga) setTimeout(() => K.toast('Peringatan: jumlah ' + K.rupiah(d.jumlah) + ' berbeda dari harga kamar ' + K.rupiah(harga), 'err'), 2700);
+  };
   K.crud({
     key: 'bayar', title: 'Pembayaran', addLabel: 'Catat Pembayaran', label: r => 'pembayaran ' + sewaLabel(r.sewaId),
     text: r => [sewaLabel(r.sewaId), r.metode, r.status, K.bulan(r.periode)].join(' '),
@@ -18,6 +24,6 @@
     defaults: () => ({ tanggal: K.today(), periode: K.today().slice(0, 7), metode: 'Transfer', status: 'Lunas' }),
     validate: (d, item, all) => !d.sewaId ? 'Pilih penyewaan terlebih dahulu (tambahkan di halaman Penyewaan)' : d.jumlah <= 0 ? 'Jumlah harus lebih dari 0'
       : all.some(b => b.sewaId === d.sewaId && b.periode === d.periode && (!item || b.id !== item.id)) ? 'Pembayaran untuk penyewaan dan periode ini sudah tercatat'
-      : null
+      : (peringatiNominal(d), null)
   });
 })();
