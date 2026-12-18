@@ -230,3 +230,5 @@ nav a:active{transform:scale(.98)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:var(--bd);border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:var(--mu)}
+
+html{scroll-behavior:smooth}
