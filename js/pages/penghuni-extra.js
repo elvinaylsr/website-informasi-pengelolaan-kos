@@ -33,7 +33,13 @@
     ring.innerHTML = '<span>Ringkasan:</span>' + [['Penghuni', ph.length], ['Kamar terisi', terisi + ' dari ' + total], ['Kamar tanpa penghuni', total - terisi]]
       .map(x => '<b class="chip-m">' + x[0] + ' &middot; ' + x[1] + '</b>').join('');
   }
-  function sinkron() { urutkan(); ringkasan(); }
+  /* Keterangan di bawah tabel: jumlah penghuni yang tampil. */
+  const info = document.createElement('div');
+  info.className = 'info-tabel';
+  document.querySelector('.table-wrap').after(info);
+  const baris = () => Array.from(rows.querySelectorAll('tr')).filter(tr => !tr.hidden && tr.querySelector('button[data-e]'));
+  function infoTabel() { info.innerHTML = 'Menampilkan <b>' + baris().length + '</b> dari <b>' + DB.get('penghuni').length + '</b> penghuni'; }
+  function sinkron() { urutkan(); ringkasan(); infoTabel(); }
 
   const obs = new MutationObserver(sinkron);
   function urutkan() {
