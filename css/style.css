@@ -224,3 +224,5 @@ a:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,.room:focus-visible{o
 nav a:active{transform:scale(.98)}
 
 ::selection{background:var(--gl);color:var(--gd)}
+
+.top{position:sticky;top:0;z-index:15;background:rgba(247,249,246,.85);backdrop-filter:blur(8px);padding:12px 0;margin-top:-12px}
