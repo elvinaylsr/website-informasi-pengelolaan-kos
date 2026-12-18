@@ -22,6 +22,15 @@
   /* Fokus otomatis: ke kolom email, atau langsung ke password jika email sudah terisi dari "Ingat Saya". */
   (f.elements.email.value ? f.elements.password : f.elements.email).focus();
 
+  /* Peringatan Caps Lock aktif saat mengetik password. */
+  const caps = document.createElement('small');
+  caps.className = 'capslock'; caps.textContent = 'Caps Lock sedang aktif'; caps.style.display = 'none';
+  f.elements.password.closest('.fld').appendChild(caps);
+  const cekCaps = e => { caps.style.display = (e.getModifierState && e.getModifierState('CapsLock')) ? 'block' : 'none'; };
+  f.elements.password.addEventListener('keydown', cekCaps);
+  f.elements.password.addEventListener('keyup', cekCaps);
+  f.elements.password.addEventListener('blur', () => { caps.style.display = 'none'; });
+
   $('#demo').innerHTML = Auth.demo(role).map(a => '<div class="demo-row"><div><code>' + a.email + '</code> &middot; <code>' + a.password + '</code></div>' +
     '<button type="button" class="btn ghost" data-email="' + a.email + '" data-pw="' + a.password + '">Isi otomatis</button></div>').join('');
   $('#demo').onclick = e => {
