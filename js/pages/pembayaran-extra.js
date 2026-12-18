@@ -20,8 +20,35 @@
     });
   }
   sel.onchange = terapkan;
-  new MutationObserver(terapkan).observe(rows, { childList: true });
-  terapkan();
+  /* Tombol cepat "Tandai Lunas" pada transaksi yang masih Belum Lunas. */
+  function tombolLunas() {
+    rows.querySelectorAll('tr').forEach(tr => {
+      const b = tr.querySelector('.badge'), ubah = tr.querySelector('button[data-e]');
+      if (!b || !ubah || b.textContent.trim() !== 'Belum Lunas' || tr.querySelector('.tandai')) return;
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'icon-btn tandai'; t.dataset.lunas = ubah.dataset.e; t.title = 'Tandai lunas'; t.textContent = '\u2713';
+      ubah.before(t);
+    });
+  }
+  rows.addEventListener('click', e => {
+    const t = e.target.closest('button[data-lunas]'); if (!t) return;
+    const id = Number(t.dataset.lunas), item = DB.get('bayar').find(x => x.id === id); if (!item) return;
+    K.openModal({
+      title: 'Tandai Lunas', ok: 'Tandai Lunas',
+      body: '<p>Ubah status pembayaran periode <b>' + K.bulan(item.periode) + '</b> sebesar <b>' + K.rupiah(item.jumlah) + '</b> menjadi Lunas?</p>',
+      onSubmit() {
+        const all = DB.get('bayar'), x = all.find(r => r.id === id);
+        x.status = 'Lunas'; x.tanggal = K.today();
+        DB.set('bayar', all);
+        document.querySelector('#q').dispatchEvent(new Event('input')); /* memicu tabel digambar ulang */
+        K.toast('Pembayaran ditandai lunas');
+      }
+    });
+  });
+
+  function sinkron() { terapkan(); tombolLunas(); }
+  new MutationObserver(sinkron).observe(rows, { childList: true });
+  sinkron();
 
   const csv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   exp.onclick = () => {
