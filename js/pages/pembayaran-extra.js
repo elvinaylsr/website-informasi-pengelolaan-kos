@@ -9,7 +9,9 @@
   sel.innerHTML = '<option value="">Semua status</option><option>Lunas</option><option>Belum Lunas</option>';
   const exp = document.createElement('button');
   exp.type = 'button'; exp.className = 'btn ghost'; exp.id = 'ekspor'; exp.textContent = 'Ekspor CSV';
-  add.before(sel, exp);
+  const selP = document.createElement('select');
+  selP.id = 'fperiode'; selP.setAttribute('aria-label', 'Filter periode pembayaran'); selP.style.width = 'auto';
+  add.before(sel, selP, exp);
 
   /* Filter: sembunyikan baris tabel yang statusnya tidak cocok. Dijalankan ulang saat tabel digambar ulang. */
   const rows = document.querySelector('#rows');
@@ -24,14 +26,21 @@
     const total = tampil.reduce((s, tr) => s + ((data.get(barisId(tr)) || {}).jumlah || 0), 0);
     info.innerHTML = 'Menampilkan <b>' + tampil.length + '</b> dari <b>' + data.size + '</b> transaksi &middot; Total <b>' + K.rupiah(total) + '</b>';
   }
+  /* Pilihan periode dibuat dari data yang ada, bulan terbaru di atas. */
+  function isiPeriode() {
+    const dipilih = selP.value, per = Array.from(new Set(DB.get('bayar').map(b => b.periode))).sort().reverse();
+    selP.innerHTML = '<option value="">Semua periode</option>' + per.map(p => '<option value="' + K.esc(p) + '">' + K.esc(K.bulan(p)) + '</option>').join('');
+    selP.value = dipilih;
+  }
   function terapkan() {
+    const data = dataBayar();
     rows.querySelectorAll('tr').forEach(tr => {
-      const b = tr.querySelector('.badge');
-      tr.hidden = !!(sel.value && b && b.textContent.trim() !== sel.value);
+      const b = data.get(barisId(tr)); if (!b) return;
+      tr.hidden = !!((sel.value && b.status !== sel.value) || (selP.value && b.periode !== selP.value));
     });
     infoTabel();
   }
-  sel.onchange = terapkan;
+  sel.onchange = selP.onchange = terapkan;
   /* Tombol cepat "Tandai Lunas" pada transaksi yang masih Belum Lunas. */
   function tombolLunas() {
     rows.querySelectorAll('tr').forEach(tr => {
@@ -81,7 +90,7 @@
     });
   }
 
-  function sinkron() { terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); }
+  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron();
 
