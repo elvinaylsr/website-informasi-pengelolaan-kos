@@ -147,7 +147,7 @@
   const csv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   exp.onclick = () => {
     const sewa = DB.get('sewa'), ph = DB.get('penghuni'), kamar = DB.get('kamar');
-    const data = DB.get('bayar').filter(b => !sel.value || b.status === sel.value);
+    const data = DB.get('bayar').filter(b => (!sel.value || b.status === sel.value) && (!selP.value || b.periode === selP.value));
     if (!data.length) return K.toast('Tidak ada data untuk diekspor', 'err');
     const baris = [['Tanggal', 'Penghuni', 'Kamar', 'Periode', 'Jumlah (Rp)', 'Metode', 'Status']].concat(data.map(b => {
       const s = sewa.find(x => x.id === b.sewaId) || {}, p = ph.find(x => x.id === s.penghuniId) || {}, k = kamar.find(x => x.id === p.kamarId) || {};
