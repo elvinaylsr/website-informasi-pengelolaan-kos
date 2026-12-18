@@ -286,3 +286,9 @@ input:user-valid{border-color:var(--g)}
 .btn.loading{pointer-events:none;opacity:.7}
 .btn.loading::before{content:"";width:14px;height:14px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+@media(prefers-color-scheme:dark){
+ :root{--tx:#e8eee9;--mu:#9aa89d;--bd:#2c372f;--bg:#141a16;--gl:#1f2d24;--gx:#1a221d}
+ aside,.card,.modal,input,select,textarea,.btn.ghost{background:#1b231e}
+ .top{background:rgba(20,26,22,.85)}
+}
