@@ -45,3 +45,10 @@ body[data-page="bayar"] .modal input,body[data-page="bayar"] .modal select{paddi
 
 /* Memperbaiki tampilan halaman di HP */
 @media(max-width:600px){body[data-page="penghuni"] .toolbar,body[data-page="bayar"] .toolbar{flex-direction:column}body[data-page="penghuni"] #add,body[data-page="bayar"] #add{justify-content:center}body[data-page="penghuni"] th,body[data-page="penghuni"] td,body[data-page="bayar"] th,body[data-page="bayar"] td{padding:10px}}
+
+/* Tombol cepat tandai lunas */
+body[data-page="bayar"] .tandai{color:var(--gd);font-weight:700}
+
+/* Ringkasan total per metode pembayaran */
+body[data-page="bayar"] .ringkas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 16px;color:var(--mu)}
+body[data-page="bayar"] .chip-m{background:var(--gl);color:var(--gd);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
