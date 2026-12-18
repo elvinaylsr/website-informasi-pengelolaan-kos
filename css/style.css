@@ -222,3 +222,5 @@ a:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,.room:focus-visible{o
 .skip:focus{left:8px}
 
 nav a:active{transform:scale(.98)}
+
+::selection{background:var(--gl);color:var(--gd)}
