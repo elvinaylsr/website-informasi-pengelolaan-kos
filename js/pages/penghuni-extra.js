@@ -9,7 +9,10 @@
   sel.innerHTML = '<option value="id">Urutan input</option><option value="az">Nama A-Z</option><option value="za">Nama Z-A</option><option value="kamar">Nomor kamar</option>';
   const exp = document.createElement('button');
   exp.type = 'button'; exp.className = 'btn ghost'; exp.id = 'ekspor-ph'; exp.textContent = 'Ekspor CSV';
-  add.before(sel, exp);
+  const fk = document.createElement('select');
+  fk.id = 'fkamar'; fk.setAttribute('aria-label', 'Filter kamar penghuni'); fk.style.width = 'auto';
+  fk.innerHTML = '<option value="">Semua penghuni</option><option value="ada">Sudah punya kamar</option><option value="belum">Belum punya kamar</option>';
+  add.before(sel, fk, exp);
 
   const teks = (tr, i) => (tr.children[i] ? tr.children[i].textContent.trim() : '');
   const idBaris = tr => Number((tr.querySelector('button[data-e]') || {}).dataset ? tr.querySelector('button[data-e]').dataset.e : 0);
@@ -67,7 +70,15 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     K.toast('File CSV berhasil dibuat');
   };
-  function sinkron() { urutkan(); ringkasan(); infoTabel(); tombolWa(); }
+  function filterKamar() {
+    const data = new Map(DB.get('penghuni').map(p => [p.id, p]));
+    rows.querySelectorAll('tr').forEach(tr => {
+      const p = data.get(idBaris2(tr)); if (!p) return;
+      tr.hidden = (fk.value === 'ada' && !p.kamarId) || (fk.value === 'belum' && !!p.kamarId);
+    });
+  }
+  fk.onchange = () => { filterKamar(); infoTabel(); };
+  function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); }
 
   const obs = new MutationObserver(sinkron);
   function urutkan() {
