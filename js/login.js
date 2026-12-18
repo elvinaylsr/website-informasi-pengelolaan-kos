@@ -39,11 +39,40 @@
     else showMsg('Hubungi admin KosKu untuk bantuan masuk atau reset password.', 'info');
   }));
 
+  /* Pembatasan percobaan login: 3 kali salah berturut-turut mengunci form selama 30 detik. */
+  const FAIL_KEY = 'kosku_login_fail', MAX_FAIL = 3, LOCK_MS = 30000;
+  const btn = f.querySelector('button[type="submit"]'), btnText = btn.firstChild.textContent;
+  const getFail = () => { try { return JSON.parse(sessionStorage.getItem(FAIL_KEY)) || { n: 0, until: 0 }; } catch (e) { return { n: 0, until: 0 }; } };
+  const setFail = s => { try { sessionStorage.setItem(FAIL_KEY, JSON.stringify(s)); } catch (e) { /* abaikan */ } };
+  let timer = null;
+  function cekKunci() {
+    const sisa = Math.ceil((getFail().until - Date.now()) / 1000);
+    if (sisa > 0) {
+      btn.disabled = true; btn.firstChild.textContent = 'Coba lagi dalam ' + sisa + ' detik ';
+      showMsg('Terlalu banyak percobaan gagal. Coba lagi dalam ' + sisa + ' detik.');
+      if (!timer) timer = setInterval(cekKunci, 1000);
+      return true;
+    }
+    clearInterval(timer); timer = null; btn.disabled = false; btn.firstChild.textContent = btnText;
+    return false;
+  }
+  cekKunci();
+
   f.onsubmit = e => {
     e.preventDefault();
-    if (!f.elements.email.value.trim() || !f.elements.password.value) return showMsg('Email dan password wajib diisi.');
+    if (cekKunci()) return;
+    const email = f.elements.email.value.trim();
+    if (!email || !f.elements.password.value) return showMsg('Email dan password wajib diisi.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg('Format email tidak valid. Contoh: nama@email.com');
     const r = Auth.login(f.elements.email.value, f.elements.password.value, role);
-    if (!r.ok) return showMsg(r.error);
+    if (!r.ok) {
+      const st = getFail(); st.n += 1;
+      if (st.n >= MAX_FAIL) { st.n = 0; st.until = Date.now() + LOCK_MS; }
+      setFail(st);
+      if (cekKunci()) return;
+      return showMsg(r.error + ' Sisa percobaan: ' + (MAX_FAIL - st.n) + '.');
+    }
+    setFail({ n: 0, until: 0 });
     try {
       if (f.elements.remember.checked) localStorage.setItem(EMAIL_KEY, f.elements.email.value.trim());
       else localStorage.removeItem(EMAIL_KEY);
