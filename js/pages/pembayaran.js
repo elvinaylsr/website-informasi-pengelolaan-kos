@@ -16,6 +16,8 @@
       { k: 'tanggal', label: 'Tanggal Bayar', type: 'date' }, { k: 'periode', label: 'Periode', type: 'month' }, { k: 'jumlah', label: 'Jumlah (Rp)', type: 'number', min: 1 },
       { k: 'metode', label: 'Metode', type: 'select', options: () => K.opts(['Tunai', 'Transfer', 'E-Wallet']) }, { k: 'status', label: 'Status', type: 'select', full: true, options: () => K.opts(['Lunas', 'Belum Lunas']) }],
     defaults: () => ({ tanggal: K.today(), periode: K.today().slice(0, 7), metode: 'Transfer', status: 'Lunas' }),
-    validate: d => !d.sewaId ? 'Pilih penyewaan terlebih dahulu (tambahkan di halaman Penyewaan)' : d.jumlah <= 0 ? 'Jumlah harus lebih dari 0' : null
+    validate: (d, item, all) => !d.sewaId ? 'Pilih penyewaan terlebih dahulu (tambahkan di halaman Penyewaan)' : d.jumlah <= 0 ? 'Jumlah harus lebih dari 0'
+      : all.some(b => b.sewaId === d.sewaId && b.periode === d.periode && (!item || b.id !== item.id)) ? 'Pembayaran untuk penyewaan dan periode ini sudah tercatat'
+      : null
   });
 })();
