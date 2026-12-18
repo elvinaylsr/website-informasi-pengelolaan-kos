@@ -16,10 +16,11 @@
 
   const teks = (tr, i) => (tr.children[i] ? tr.children[i].textContent.trim() : '');
   const idBaris = tr => Number((tr.querySelector('button[data-e]') || {}).dataset ? tr.querySelector('button[data-e]').dataset.e : 0);
+  const nama = tr => { const b = tr.querySelector('b'); return b ? b.textContent.trim() : teks(tr, 0); };
   const banding = {
     id: (a, b) => idBaris(a) - idBaris(b),
-    az: (a, b) => teks(a, 0).localeCompare(teks(b, 0), 'id'),
-    za: (a, b) => teks(b, 0).localeCompare(teks(a, 0), 'id'),
+    az: (a, b) => nama(a).localeCompare(nama(b), 'id'),
+    za: (a, b) => nama(b).localeCompare(nama(a), 'id'),
     /* penghuni yang belum punya kamar ditaruh paling bawah */
     kamar: (a, b) => {
       const ka = teks(a, 3).replace('Kamar', '').trim(), kb = teks(b, 3).replace('Kamar', '').trim();
@@ -78,7 +79,17 @@
     });
   }
   fk.onchange = () => { filterKamar(); infoTabel(); };
-  function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); }
+  /* Tanggal mulai menghuni ditampilkan di bawah nama, diambil dari data penyewaan. */
+  function tanggalMasuk() {
+    const sewa = DB.get('sewa');
+    rows.querySelectorAll('tr').forEach(tr => {
+      const cell = tr.children[0], id = idBaris2(tr);
+      if (!cell || !id || cell.querySelector('.tgl-masuk')) return;
+      const s = sewa.find(x => x.penghuniId === id && x.status === 'Aktif') || sewa.find(x => x.penghuniId === id);
+      if (s) cell.insertAdjacentHTML('beforeend', '<br><small class="hint tgl-masuk">Masuk ' + K.tgl(s.tglMasuk) + '</small>');
+    });
+  }
+  function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); }
 
   const obs = new MutationObserver(sinkron);
   function urutkan() {
