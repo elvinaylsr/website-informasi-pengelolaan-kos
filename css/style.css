@@ -220,3 +220,5 @@ a:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,.room:focus-visible{o
 
 .skip{position:absolute;left:-999px;top:8px;background:var(--g);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
+
+nav a:active{transform:scale(.98)}
