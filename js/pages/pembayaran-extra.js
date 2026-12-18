@@ -13,6 +13,8 @@
 
   /* Filter: sembunyikan baris tabel yang statusnya tidak cocok. Dijalankan ulang saat tabel digambar ulang. */
   const rows = document.querySelector('#rows');
+  const dataBayar = () => new Map(DB.get('bayar').map(b => [b.id, b]));
+  const barisId = tr => { const b = tr.querySelector('button[data-e]'); return b ? Number(b.dataset.e) : 0; };
   function terapkan() {
     rows.querySelectorAll('tr').forEach(tr => {
       const b = tr.querySelector('.badge');
@@ -56,7 +58,20 @@
     ring.innerHTML = '<span>Diterima per metode:</span>' + Object.keys(per).map(m => '<b class="chip-m">' + K.esc(m) + ' &middot; ' + K.rupiah(per[m]) + '</b>').join('');
   }
 
-  function sinkron() { terapkan(); tombolLunas(); ringkasan(); }
+  /* Penanda keterlambatan: transaksi Belum Lunas yang sudah lebih dari 7 hari dicatat. */
+  const BATAS_HARI = 7;
+  const selisihHari = tgl => Math.floor((new Date(K.today() + 'T00:00:00') - new Date(tgl + 'T00:00:00')) / 864e5);
+  function penandaTerlambat() {
+    const data = dataBayar();
+    rows.querySelectorAll('tr').forEach(tr => {
+      const cell = tr.children[5], b = data.get(barisId(tr));
+      if (!cell || !b || b.status !== 'Belum Lunas' || cell.querySelector('.late')) return;
+      const hari = selisihHari(b.tanggal);
+      if (hari > BATAS_HARI) cell.insertAdjacentHTML('beforeend', ' <span class="badge b-bad late">Terlambat ' + hari + ' hari</span>');
+    });
+  }
+
+  function sinkron() { terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron();
 
