@@ -208,3 +208,8 @@ input,select,textarea{padding:10px 12px;border-radius:10px}
   .mf { flex-wrap: wrap; }
   .mf .btn { flex: 1; justify-content: center; }
 }
+
+/* Kotak pengingat jatuh tempo */
+.remind{border-left:4px solid var(--red)}
+.remind.soon{border-left-color:var(--amb)}
+.remind.none{border-left-color:var(--g)}
