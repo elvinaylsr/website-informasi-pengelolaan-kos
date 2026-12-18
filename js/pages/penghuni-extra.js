@@ -39,7 +39,21 @@
   document.querySelector('.table-wrap').after(info);
   const baris = () => Array.from(rows.querySelectorAll('tr')).filter(tr => !tr.hidden && tr.querySelector('button[data-e]'));
   function infoTabel() { info.innerHTML = 'Menampilkan <b>' + baris().length + '</b> dari <b>' + DB.get('penghuni').length + '</b> penghuni'; }
-  function sinkron() { urutkan(); ringkasan(); infoTabel(); }
+  /* Tombol WA di tiap baris: membuka percakapan WhatsApp dengan penghuni. */
+  const noWa = hp => { const d = String(hp || '').replace(/\D/g, ''); return d.charAt(0) === '0' ? '62' + d.slice(1) : d; };
+  const idBaris2 = tr => { const b = tr.querySelector('button[data-e]'); return b ? Number(b.dataset.e) : 0; };
+  function tombolWa() {
+    const data = new Map(DB.get('penghuni').map(p => [p.id, p])), kos = DB.get('profil').nama;
+    rows.querySelectorAll('tr').forEach(tr => {
+      const ubah = tr.querySelector('button[data-e]'), p = data.get(idBaris2(tr));
+      if (!ubah || !p || !p.hp || tr.querySelector('.wa')) return;
+      const a = document.createElement('a');
+      a.className = 'icon-btn wa'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Chat WhatsApp dengan ' + p.nama; a.textContent = 'WA';
+      a.href = 'https://wa.me/' + noWa(p.hp) + '?text=' + encodeURIComponent('Halo ' + p.nama + ', ini pesan dari pemilik ' + kos + '.');
+      ubah.before(a);
+    });
+  }
+  function sinkron() { urutkan(); ringkasan(); infoTabel(); tombolWa(); }
 
   const obs = new MutationObserver(sinkron);
   function urutkan() {
