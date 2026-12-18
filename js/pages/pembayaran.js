@@ -23,6 +23,7 @@
       { k: 'metode', label: 'Metode', type: 'select', options: () => K.opts(['Tunai', 'Transfer', 'E-Wallet']) }, { k: 'status', label: 'Status', type: 'select', full: true, options: () => K.opts(['Lunas', 'Belum Lunas']) }],
     defaults: () => ({ tanggal: K.today(), periode: K.today().slice(0, 7), metode: 'Transfer', status: 'Lunas' }),
     validate: (d, item, all) => !d.sewaId ? 'Pilih penyewaan terlebih dahulu (tambahkan di halaman Penyewaan)' : d.jumlah <= 0 ? 'Jumlah harus lebih dari 0'
+      : d.tanggal > K.today() ? 'Tanggal bayar tidak boleh melebihi hari ini'
       : all.some(b => b.sewaId === d.sewaId && b.periode === d.periode && (!item || b.id !== item.id)) ? 'Pembayaran untuk penyewaan dan periode ini sudah tercatat'
       : (peringatiNominal(d), null)
   });
