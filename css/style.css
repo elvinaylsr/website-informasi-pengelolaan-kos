@@ -213,3 +213,5 @@ input,select,textarea{padding:10px 12px;border-radius:10px}
 .remind{border-left:4px solid var(--red)}
 .remind.soon{border-left-color:var(--amb)}
 .remind.none{border-left-color:var(--g)}
+
+a:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,.room:focus-visible{outline:2px solid var(--g);outline-offset:2px}
