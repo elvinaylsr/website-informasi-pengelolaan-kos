@@ -234,3 +234,6 @@ nav a:active{transform:scale(.98)}
 html{scroll-behavior:smooth}
 
 main>*{max-width:1280px;margin-inline:auto}
+
+nav a .ic{transition:transform .15s}
+nav a:hover .ic{transform:translateX(2px)}
