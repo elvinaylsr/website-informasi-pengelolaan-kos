@@ -248,3 +248,6 @@ nav a:hover .ic{transform:translateX(2px)}
 .cards .stat:nth-child(1)::after{background:#2563eb}.cards .stat:nth-child(2)::after{background:#16a34a}
 .cards .stat:nth-child(3)::after{background:#d97706}.cards .stat:nth-child(4)::after{background:#4f46e5}
 .cards .stat:nth-child(5)::after{background:#e11d48}
+
+.skel{background:linear-gradient(90deg,#eef1ee 25%,#f7f9f6 50%,#eef1ee 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px;min-height:16px}
+@keyframes sh{to{background-position:-200% 0}}
