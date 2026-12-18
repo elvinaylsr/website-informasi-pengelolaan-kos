@@ -267,3 +267,6 @@ nav a:hover .ic{transform:translateX(2px)}
 
 .table-wrap{max-height:480px}
 th{position:sticky;top:0;z-index:1}
+
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty::before{content:"📭";font-size:32px}
