@@ -15,11 +15,21 @@
   const rows = document.querySelector('#rows');
   const dataBayar = () => new Map(DB.get('bayar').map(b => [b.id, b]));
   const barisId = tr => { const b = tr.querySelector('button[data-e]'); return b ? Number(b.dataset.e) : 0; };
+  /* Keterangan di bawah tabel: jumlah transaksi yang tampil dan total nominalnya. */
+  const info = document.createElement('div');
+  info.className = 'info-tabel';
+  document.querySelector('.table-wrap').after(info);
+  function infoTabel() {
+    const data = dataBayar(), tampil = Array.from(rows.querySelectorAll('tr')).filter(tr => !tr.hidden && barisId(tr));
+    const total = tampil.reduce((s, tr) => s + ((data.get(barisId(tr)) || {}).jumlah || 0), 0);
+    info.innerHTML = 'Menampilkan <b>' + tampil.length + '</b> dari <b>' + data.size + '</b> transaksi &middot; Total <b>' + K.rupiah(total) + '</b>';
+  }
   function terapkan() {
     rows.querySelectorAll('tr').forEach(tr => {
       const b = tr.querySelector('.badge');
       tr.hidden = !!(sel.value && b && b.textContent.trim() !== sel.value);
     });
+    infoTabel();
   }
   sel.onchange = terapkan;
   /* Tombol cepat "Tandai Lunas" pada transaksi yang masih Belum Lunas. */

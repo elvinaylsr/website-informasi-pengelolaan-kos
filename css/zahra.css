@@ -55,3 +55,6 @@ body[data-page="bayar"] .chip-m{background:var(--gl);color:var(--gd);padding:4px
 
 /* Penanda keterlambatan pembayaran */
 body[data-page="bayar"] .late{margin-left:4px;font-weight:700}
+
+/* Keterangan jumlah dan total di bawah tabel */
+body[data-page="bayar"] .info-tabel,body[data-page="penghuni"] .info-tabel{padding:12px 18px;color:var(--mu);font-size:13px;border-top:1px solid var(--bd)}
