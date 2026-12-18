@@ -272,3 +272,6 @@ th{position:sticky;top:0;z-index:1}
 .empty::before{content:"📭";font-size:32px}
 
 td.trunc{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+
+input:user-invalid{border-color:var(--red);background:#fdf6f5}
+input:user-valid{border-color:var(--g)}
