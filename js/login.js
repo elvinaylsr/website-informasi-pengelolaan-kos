@@ -4,7 +4,7 @@
 
   // Isi dengan tautan kontak admin, misalnya 'https://wa.me/628xxxxxxxxxx' atau 'mailto:admin@domainanda.com'.
   // Jika dikosongkan, tombol "Hubungi Admin" dan "Lupa Kata Sandi?" hanya menampilkan pesan.
-  const ADMIN_CONTACT = 'mailto:svinagirl@gmail.com';
+  const ADMIN_CONTACT = 'https://mail.google.com/mail/?view=cm&to=svinagirl@gmail.com&su=Bantuan%20Login%20KosKu&body=Halo%20Admin%2C%20saya%20butuh%20bantuan%20untuk%20masuk%20atau%20reset%20password%20akun%20KosKu.';
   const EMAIL_KEY = 'kosku_email';
 
   const $ = s => document.querySelector(s), f = $('#f'), msg = $('#msg'), role = document.body.dataset.role;
