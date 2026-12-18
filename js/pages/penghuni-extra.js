@@ -7,7 +7,9 @@
   const sel = document.createElement('select');
   sel.id = 'urut'; sel.setAttribute('aria-label', 'Urutkan penghuni'); sel.style.width = 'auto';
   sel.innerHTML = '<option value="id">Urutan input</option><option value="az">Nama A-Z</option><option value="za">Nama Z-A</option><option value="kamar">Nomor kamar</option>';
-  add.before(sel);
+  const exp = document.createElement('button');
+  exp.type = 'button'; exp.className = 'btn ghost'; exp.id = 'ekspor-ph'; exp.textContent = 'Ekspor CSV';
+  add.before(sel, exp);
 
   const teks = (tr, i) => (tr.children[i] ? tr.children[i].textContent.trim() : '');
   const idBaris = tr => Number((tr.querySelector('button[data-e]') || {}).dataset ? tr.querySelector('button[data-e]').dataset.e : 0);
@@ -53,6 +55,18 @@
       ubah.before(a);
     });
   }
+  const csv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  exp.onclick = () => {
+    const data = new Map(DB.get('penghuni').map(p => [p.id, p])), kamar = DB.get('kamar');
+    const daftar = baris().map(tr => data.get(idBaris2(tr))).filter(Boolean);
+    if (!daftar.length) return K.toast('Tidak ada data untuk diekspor', 'err');
+    const isi = [['Nama', 'No. HP', 'Pekerjaan', 'Kamar']].concat(daftar.map(p => [p.nama, p.hp, p.pekerjaan, (kamar.find(k => k.id === p.kamarId) || {}).nomor || '-']));
+    const blob = new Blob(['\ufeff' + isi.map(r => r.map(csv).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'penghuni-kosku-' + K.today() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    K.toast('File CSV berhasil dibuat');
+  };
   function sinkron() { urutkan(); ringkasan(); infoTabel(); tombolWa(); }
 
   const obs = new MutationObserver(sinkron);
