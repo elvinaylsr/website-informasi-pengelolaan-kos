@@ -78,7 +78,13 @@
       tr.hidden = (fk.value === 'ada' && !p.kamarId) || (fk.value === 'belum' && !!p.kamarId);
     });
   }
-  fk.onchange = () => { filterKamar(); infoTabel(); };
+  const cari = document.querySelector('#q'), reset = document.createElement('button');
+  reset.type = 'button'; reset.className = 'btn ghost'; reset.id = 'reset'; reset.textContent = 'Reset filter'; reset.style.display = 'none';
+  add.before(reset);
+  const tampilReset = () => { reset.style.display = (fk.value || cari.value) ? '' : 'none'; };
+  reset.onclick = () => { const adaCari = cari.value; fk.value = ''; cari.value = ''; if (adaCari) cari.dispatchEvent(new Event('input')); filterKamar(); infoTabel(); tampilReset(); };
+  cari.addEventListener('input', tampilReset);
+  fk.onchange = () => { filterKamar(); infoTabel(); tampilReset(); };
   /* Tanggal mulai menghuni ditampilkan di bawah nama, diambil dari data penyewaan. */
   function tanggalMasuk() {
     const sewa = DB.get('sewa');
