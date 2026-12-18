@@ -46,7 +46,7 @@
   function muatFilter() {
     try { const f = JSON.parse(sessionStorage.getItem(SIMPAN)); if (f) { isiPeriode(); sel.value = f.s || ''; selP.value = f.p || ''; } } catch (e) { /* abaikan */ }
   }
-  sel.onchange = selP.onchange = () => { simpanFilter(); terapkan(); };
+  sel.onchange = selP.onchange = () => { simpanFilter(); terapkan(); tampilReset(); };
   /* Tombol cepat "Tandai Lunas" pada transaksi yang masih Belum Lunas. */
   function tombolLunas() {
     rows.querySelectorAll('tr').forEach(tr => {
@@ -139,10 +139,17 @@
     });
   }
 
+  /* Tombol Reset filter: muncul hanya saat ada filter atau pencarian yang aktif. */
+  const cari = document.querySelector('#q'), reset = document.createElement('button');
+  reset.type = 'button'; reset.className = 'btn ghost'; reset.id = 'reset'; reset.textContent = 'Reset filter'; reset.style.display = 'none';
+  add.before(reset);
+  const tampilReset = () => { reset.style.display = (sel.value || selP.value || cari.value) ? '' : 'none'; };
+  reset.onclick = () => { const adaCari = cari.value; sel.value = ''; selP.value = ''; cari.value = ''; simpanFilter(); if (adaCari) cari.dispatchEvent(new Event('input')); terapkan(); tampilReset(); };
+  cari.addEventListener('input', tampilReset);
   muatFilter();
   function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
-  sinkron();
+  sinkron(); tampilReset();
 
   const csv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   exp.onclick = () => {
