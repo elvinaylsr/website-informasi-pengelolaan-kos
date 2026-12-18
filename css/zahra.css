@@ -61,3 +61,7 @@ body[data-page="bayar"] .info-tabel,body[data-page="penghuni"] .info-tabel{paddi
 
 /* Tombol pengingat WhatsApp */
 .wa{font-size:11px;font-weight:700;text-decoration:none;color:var(--gd);background:var(--gl);border-radius:7px;padding:5px 8px}
+
+/* Ringkasan halaman penghuni */
+body[data-page="penghuni"] .ringkas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 16px;color:var(--mu)}
+body[data-page="penghuni"] .chip-m{background:var(--gl);color:var(--gd);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600}

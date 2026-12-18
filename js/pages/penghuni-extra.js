@@ -24,7 +24,18 @@
     }
   };
 
-  const obs = new MutationObserver(urutkan);
+  /* Ringkasan di atas tabel: jumlah penghuni dan keterisian kamar. */
+  const ring = document.createElement('div');
+  ring.className = 'ringkas';
+  document.querySelector('#top').after(ring);
+  function ringkasan() {
+    const ph = DB.get('penghuni'), total = DB.get('kamar').length, terisi = new Set(ph.filter(p => p.kamarId).map(p => p.kamarId)).size;
+    ring.innerHTML = '<span>Ringkasan:</span>' + [['Penghuni', ph.length], ['Kamar terisi', terisi + ' dari ' + total], ['Kamar tanpa penghuni', total - terisi]]
+      .map(x => '<b class="chip-m">' + x[0] + ' &middot; ' + x[1] + '</b>').join('');
+  }
+  function sinkron() { urutkan(); ringkasan(); }
+
+  const obs = new MutationObserver(sinkron);
   function urutkan() {
     obs.disconnect(); /* hindari perulangan: mengurutkan juga mengubah isi tabel */
     const data = Array.from(rows.querySelectorAll('tr')).filter(tr => tr.querySelector('button[data-e]'));
@@ -33,5 +44,5 @@
   }
   sel.onchange = urutkan;
   obs.observe(rows, { childList: true });
-  urutkan();
+  sinkron();
 })();
