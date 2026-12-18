@@ -48,7 +48,10 @@
     data.sort(banding[sel.value]).forEach(tr => rows.appendChild(tr));
     obs.observe(rows, { childList: true });
   }
-  sel.onchange = urutkan;
+  /* Pilihan urutan diingat selama tab terbuka. */
+  const KUNCI = 'kosku_urut_penghuni';
+  try { const v = sessionStorage.getItem(KUNCI); if (v && banding[v]) sel.value = v; } catch (e) { /* abaikan */ }
+  sel.onchange = () => { try { sessionStorage.setItem(KUNCI, sel.value); } catch (e) { /* abaikan */ } urutkan(); };
   obs.observe(rows, { childList: true });
   sinkron();
 })();
