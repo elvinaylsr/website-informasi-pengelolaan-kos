@@ -292,3 +292,5 @@ input:user-valid{border-color:var(--g)}
  aside,.card,.modal,input,select,textarea,.btn.ghost{background:#1b231e}
  .top{background:rgba(20,26,22,.85)}
 }
+
+@media print{aside,.menu,.btn,.toolbar{display:none}main{margin:0;padding:0}.card{box-shadow:none}}
