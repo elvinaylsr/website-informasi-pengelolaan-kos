@@ -46,7 +46,17 @@
     });
   });
 
-  function sinkron() { terapkan(); tombolLunas(); }
+  /* Ringkasan uang yang sudah diterima (status Lunas) per metode pembayaran. */
+  const ring = document.createElement('div');
+  ring.className = 'ringkas';
+  document.querySelector('#top').after(ring);
+  function ringkasan() {
+    const per = { Tunai: 0, Transfer: 0, 'E-Wallet': 0 };
+    DB.get('bayar').filter(b => b.status === 'Lunas').forEach(b => { per[b.metode] = (per[b.metode] || 0) + b.jumlah; });
+    ring.innerHTML = '<span>Diterima per metode:</span>' + Object.keys(per).map(m => '<b class="chip-m">' + K.esc(m) + ' &middot; ' + K.rupiah(per[m]) + '</b>').join('');
+  }
+
+  function sinkron() { terapkan(); tombolLunas(); ringkasan(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron();
 
