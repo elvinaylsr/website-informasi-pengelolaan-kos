@@ -40,7 +40,13 @@
     });
     infoTabel();
   }
-  sel.onchange = selP.onchange = terapkan;
+  /* Pilihan filter diingat selama tab terbuka, jadi tidak hilang saat berpindah halaman. */
+  const SIMPAN = 'kosku_filter_bayar';
+  function simpanFilter() { try { sessionStorage.setItem(SIMPAN, JSON.stringify({ s: sel.value, p: selP.value })); } catch (e) { /* abaikan */ } }
+  function muatFilter() {
+    try { const f = JSON.parse(sessionStorage.getItem(SIMPAN)); if (f) { isiPeriode(); sel.value = f.s || ''; selP.value = f.p || ''; } } catch (e) { /* abaikan */ }
+  }
+  sel.onchange = selP.onchange = () => { simpanFilter(); terapkan(); };
   /* Tombol cepat "Tandai Lunas" pada transaksi yang masih Belum Lunas. */
   function tombolLunas() {
     rows.querySelectorAll('tr').forEach(tr => {
@@ -133,6 +139,7 @@
     });
   }
 
+  muatFilter();
   function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron();
