@@ -67,6 +67,32 @@
     });
   });
 
+  /* Cetak kuitansi untuk transaksi Lunas: dibuka di jendela baru lalu langsung masuk dialog cetak. */
+  function tombolKuitansi() {
+    const data = dataBayar();
+    rows.querySelectorAll('tr').forEach(tr => {
+      const ubah = tr.querySelector('button[data-e]'), b = data.get(barisId(tr));
+      if (!ubah || !b || b.status !== 'Lunas' || tr.querySelector('.kwt')) return;
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'icon-btn kwt'; t.dataset.kwt = b.id; t.title = 'Cetak kuitansi'; t.textContent = 'Kuitansi';
+      ubah.before(t);
+    });
+  }
+  function cetakKuitansi(id) {
+    const b = dataBayar().get(id); if (!b) return;
+    const s = DB.get('sewa').find(x => x.id === b.sewaId) || {}, p = DB.get('penghuni').find(x => x.id === s.penghuniId) || {};
+    const k = DB.get('kamar').find(x => x.id === p.kamarId) || {}, kos = DB.get('profil');
+    const w = window.open('', '_blank', 'width=560,height=720');
+    if (!w) return K.toast('Izinkan pop-up browser untuk mencetak kuitansi', 'err');
+    const nomor = 'KWT-' + String(b.id).padStart(4, '0');
+    const baris = [['Telah terima dari', p.nama || '-'], ['Kamar', k.nomor || '-'], ['Periode', K.bulan(b.periode)], ['Tanggal bayar', K.tgl(b.tanggal)], ['Metode', b.metode]];
+    w.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Kuitansi ' + nomor + '</title><style>body{font-family:Arial,sans-serif;margin:32px;color:#222}h1{margin:0;font-size:22px}p{margin:2px 0;color:#555}table{width:100%;border-collapse:collapse;margin:22px 0}td{padding:8px 0;border-bottom:1px solid #ddd}td:first-child{width:40%;color:#555}.jml{font-size:24px;font-weight:700;margin:12px 0}.ttd{margin-top:50px;text-align:right}</style></head><body>' +
+      '<h1>' + K.esc(kos.nama) + '</h1><p>' + K.esc(kos.alamat) + '</p><hr><h2>KUITANSI PEMBAYARAN <small>' + nomor + '</small></h2><table>' +
+      baris.map(r => '<tr><td>' + r[0] + '</td><td>' + K.esc(r[1]) + '</td></tr>').join('') + '</table><div class="jml">Jumlah: ' + K.rupiah(b.jumlah) + '</div><p>Status: ' + K.esc(b.status) + '</p><div class="ttd"><p>Pemilik kos</p><br><br><p>' + K.esc(DB.get('akun').nama) + '</p></div></body></html>');
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  }
+  rows.addEventListener('click', e => { const t = e.target.closest('button[data-kwt]'); if (t) cetakKuitansi(Number(t.dataset.kwt)); });
+
   /* Ringkasan uang yang sudah diterima (status Lunas) per metode pembayaran. */
   const ring = document.createElement('div');
   ring.className = 'ringkas';
@@ -107,7 +133,7 @@
     });
   }
 
-  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); }
+  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron();
 
