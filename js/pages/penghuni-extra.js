@@ -1,0 +1,37 @@
+/* Tambahan halaman penghuni: pilihan pengurutan data. */
+(function () {
+  'use strict';
+  const bar = document.querySelector('.toolbar'), add = document.querySelector('#add'), rows = document.querySelector('#rows');
+  if (!bar || !add || !rows) return;
+
+  const sel = document.createElement('select');
+  sel.id = 'urut'; sel.setAttribute('aria-label', 'Urutkan penghuni'); sel.style.width = 'auto';
+  sel.innerHTML = '<option value="id">Urutan input</option><option value="az">Nama A-Z</option><option value="za">Nama Z-A</option><option value="kamar">Nomor kamar</option>';
+  add.before(sel);
+
+  const teks = (tr, i) => (tr.children[i] ? tr.children[i].textContent.trim() : '');
+  const idBaris = tr => Number((tr.querySelector('button[data-e]') || {}).dataset ? tr.querySelector('button[data-e]').dataset.e : 0);
+  const banding = {
+    id: (a, b) => idBaris(a) - idBaris(b),
+    az: (a, b) => teks(a, 0).localeCompare(teks(b, 0), 'id'),
+    za: (a, b) => teks(b, 0).localeCompare(teks(a, 0), 'id'),
+    /* penghuni yang belum punya kamar ditaruh paling bawah */
+    kamar: (a, b) => {
+      const ka = teks(a, 3).replace('Kamar', '').trim(), kb = teks(b, 3).replace('Kamar', '').trim();
+      if (a.querySelector('.hint') && !b.querySelector('.hint')) return 1;
+      if (b.querySelector('.hint') && !a.querySelector('.hint')) return -1;
+      return ka.localeCompare(kb, 'id', { numeric: true });
+    }
+  };
+
+  const obs = new MutationObserver(urutkan);
+  function urutkan() {
+    obs.disconnect(); /* hindari perulangan: mengurutkan juga mengubah isi tabel */
+    const data = Array.from(rows.querySelectorAll('tr')).filter(tr => tr.querySelector('button[data-e]'));
+    data.sort(banding[sel.value]).forEach(tr => rows.appendChild(tr));
+    obs.observe(rows, { childList: true });
+  }
+  sel.onchange = urutkan;
+  obs.observe(rows, { childList: true });
+  urutkan();
+})();
