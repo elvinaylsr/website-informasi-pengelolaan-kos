@@ -232,3 +232,5 @@ nav a:active{transform:scale(.98)}
 ::-webkit-scrollbar-thumb:hover{background:var(--mu)}
 
 html{scroll-behavior:smooth}
+
+main>*{max-width:1280px;margin-inline:auto}
