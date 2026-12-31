@@ -7,6 +7,19 @@
   const RENDER = []; /* fungsi penggambar bagian halaman, dijalankan ulang saat tahun diganti */
   function render() { RENDER.forEach(f => f()); }
 
+  let tahun = Number(K.today().slice(0, 4));
+  const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const data = () => Rekap.bulanan(DB.get('bayar'), tahun);
+
+  /* Tabel rekap per bulan beserta baris total tahunan. */
+  function renderTabel() {
+    const r = data(), t = Rekap.total(r);
+    bagian.tabel.innerHTML = '<table><thead><tr><th>Bulan</th><th>Transaksi</th><th>Lunas</th><th>Diterima</th><th>Belum Lunas</th></tr></thead><tbody>' +
+      r.map(x => '<tr><td>' + NAMA_BULAN[x.bulan - 1] + '</td><td>' + x.transaksi + '</td><td>' + x.lunas + '</td><td>' + K.rupiah(x.diterima) + '</td><td>' + K.rupiah(x.belum) + '</td></tr>').join('') +
+      '</tbody><tfoot><tr><th>Total ' + tahun + '</th><th>' + t.transaksi + '</th><th>' + t.lunas + '</th><th>' + K.rupiah(t.diterima) + '</th><th>' + K.rupiah(t.belum) + '</th></tr></tfoot></table>';
+  }
+  RENDER.push(renderTabel);
+
   /*__FITUR__*/
 
   render();

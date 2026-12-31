@@ -119,3 +119,8 @@ body[data-page="penghuni"] td::before{content:attr(data-label);color:var(--mu);f
 body[data-page="penghuni"] td.act{justify-content:flex-end;flex-wrap:wrap}
 body[data-page="penghuni"] td.act::before,body[data-page="penghuni"] td.empty::before{content:none}
 }
+
+/* Halaman laporan */
+body[data-page="laporan"] tfoot th{border-top:2px solid var(--bd);padding:12px 16px;text-align:left}
+body[data-page="laporan"] td:nth-child(n+2),body[data-page="laporan"] th:nth-child(n+2){text-align:right}
+body[data-page="laporan"] #lap-tabel{margin:0}
