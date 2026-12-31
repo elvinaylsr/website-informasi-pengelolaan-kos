@@ -14,6 +14,14 @@
     return null;
   }
 
-  global.Validasi = { penghuni };
+  function pembayaran(d, item, all, hariIni) {
+    if (!d.sewaId) return 'Pilih penyewaan terlebih dahulu (tambahkan di halaman Penyewaan)';
+    if (d.jumlah <= 0) return 'Jumlah harus lebih dari 0';
+    if (d.tanggal > hariIni) return 'Tanggal bayar tidak boleh melebihi hari ini';
+    if (all.some(b => b.sewaId === d.sewaId && b.periode === d.periode && (!item || b.id !== item.id))) return 'Pembayaran untuk penyewaan dan periode ini sudah tercatat';
+    return null;
+  }
+
+  global.Validasi = { penghuni, pembayaran };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.Validasi;
 })(typeof window !== 'undefined' ? window : globalThis);
