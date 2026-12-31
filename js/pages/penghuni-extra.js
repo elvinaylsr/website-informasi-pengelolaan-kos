@@ -154,6 +154,22 @@
   }
   TAMBAHAN.push(lencanaKontrak);
 
+  /* Cetak daftar penghuni yang sedang tampil (sesuai pencarian dan filter). */
+  const cetak = document.createElement('button');
+  cetak.type = 'button'; cetak.className = 'btn ghost'; cetak.id = 'cetak-ph'; cetak.textContent = 'Cetak Daftar';
+  exp.after(cetak);
+  cetak.onclick = () => {
+    const data = new Map(DB.get('penghuni').map(p => [p.id, p])), kamar = DB.get('kamar'), sewa = DB.get('sewa');
+    const daftar = baris().map(tr => data.get(idBaris2(tr))).filter(Boolean);
+    if (!daftar.length) return K.toast('Tidak ada data untuk dicetak', 'err');
+    const w = window.open('', '_blank', 'width=900,height=700');
+    if (!w) return K.toast('Izinkan pop-up browser untuk mencetak daftar', 'err');
+    const isi = daftar.map((p, i) => { const s = sewa.find(x => x.penghuniId === p.id && x.status === 'Aktif'), k = kamar.find(x => x.id === p.kamarId) || {};
+      return '<tr><td>' + (i + 1) + '</td><td>' + K.esc(p.nama) + '</td><td>' + K.esc(p.hp) + '</td><td>' + K.esc(p.pekerjaan) + '</td><td>' + K.esc(k.nomor || '-') + '</td><td>' + (s ? K.tgl(s.tglMasuk) : '-') + '</td></tr>'; }).join('');
+    w.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Daftar Penghuni</title><style>body{font-family:Arial,sans-serif;margin:28px;color:#222}h1{margin:0;font-size:21px}p{margin:3px 0;color:#555}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #ccc;padding:7px 9px;text-align:left;font-size:13px}th{background:#f1f3f1}</style></head><body><h1>Daftar Penghuni - ' + K.esc(DB.get('profil').nama) + '</h1><p>Jumlah: ' + daftar.length + ' penghuni &middot; Dicetak ' + K.tgl(K.today()) + '</p><table><tr><th>No</th><th>Nama</th><th>No. HP</th><th>Pekerjaan</th><th>Kamar</th><th>Tanggal Masuk</th></tr>' + isi + '</table></body></html>');
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  };
+
   function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);
