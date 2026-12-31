@@ -211,6 +211,31 @@
   }
   TAMBAHAN.push(urutkanTabel);
 
+  /* Tombol untuk membatalkan status Lunas jika salah dicatat. */
+  function tombolBatal() {
+    const data = dataBayar();
+    rows.querySelectorAll('tr').forEach(tr => {
+      const ubah = tr.querySelector('button[data-e]'), b = data.get(barisId(tr));
+      if (!ubah || !b || b.status !== 'Lunas' || tr.querySelector('.batal')) return;
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'icon-btn batal'; t.dataset.batal = b.id; t.title = 'Batalkan status lunas'; t.textContent = '\u21BA';
+      ubah.before(t);
+    });
+  }
+  rows.addEventListener('click', e => {
+    const t = e.target.closest('button[data-batal]'); if (!t) return;
+    const id = Number(t.dataset.batal), item = dataBayar().get(id); if (!item) return;
+    K.openModal({
+      title: 'Batalkan Status Lunas', ok: 'Ubah ke Belum Lunas', danger: true,
+      body: '<p>Ubah pembayaran periode <b>' + K.bulan(item.periode) + '</b> sebesar <b>' + K.rupiah(item.jumlah) + '</b> menjadi Belum Lunas? Gunakan ini jika status salah dicatat.</p>',
+      onSubmit() {
+        const all = DB.get('bayar'); all.find(r => r.id === id).status = 'Belum Lunas'; DB.set('bayar', all);
+        cari.dispatchEvent(new Event('input')); K.toast('Status dikembalikan ke Belum Lunas');
+      }
+    });
+  });
+  TAMBAHAN.push(tombolBatal);
+
   muatFilter();
   function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); TAMBAHAN.forEach(f => f()); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
