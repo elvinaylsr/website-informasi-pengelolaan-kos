@@ -38,6 +38,18 @@
   /* Pesan kesalahan dibacakan otomatis oleh pembaca layar. */
   msg.setAttribute('role', 'alert'); msg.setAttribute('aria-live', 'assertive');
 
+  /* Menampilkan waktu masuk terakhir di perangkat ini (disimpan saat login berhasil). */
+  const LAST_KEY = 'kosku_last_login';
+  try {
+    const t = localStorage.getItem(LAST_KEY), sub = document.querySelector('.sub');
+    if (t && sub) {
+      const d = new Date(t), el = document.createElement('small');
+      el.className = 'last-login';
+      el.textContent = 'Terakhir masuk di perangkat ini: ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      sub.after(el);
+    }
+  } catch (e) { /* penyimpanan diblokir: abaikan */ }
+
   $('#demo').innerHTML = Auth.demo(role).map(a => '<div class="demo-row"><div><code>' + a.email + '</code> &middot; <code>' + a.password + '</code></div>' +
     '<button type="button" class="btn ghost" data-email="' + a.email + '" data-pw="' + a.password + '">Isi otomatis</button></div>').join('');
   $('#demo').onclick = e => {
@@ -105,6 +117,7 @@
       return showMsg(r.error + ' Sisa percobaan: ' + (MAX_FAIL - st.n) + '.');
     }
     setFail({ n: 0, until: 0 });
+    try { localStorage.setItem(LAST_KEY, new Date().toISOString()); } catch (e) { /* abaikan */ }
     try {
       if (f.elements.remember.checked) localStorage.setItem(EMAIL_KEY, f.elements.email.value.trim());
       else localStorage.removeItem(EMAIL_KEY);
