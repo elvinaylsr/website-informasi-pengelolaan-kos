@@ -97,6 +97,22 @@
       if (s) cell.insertAdjacentHTML('beforeend', '<br><small class="hint tgl-masuk">Masuk ' + K.tgl(s.tglMasuk) + '</small>');
     });
   }
+  /* Lencana "Menunggak" bagi penghuni yang masih punya pembayaran berstatus Belum Lunas. */
+  const menunggakSet = () => {
+    const sewa = DB.get('sewa'), hasil = new Set();
+    DB.get('bayar').filter(b => b.status === 'Belum Lunas').forEach(b => { const x = sewa.find(v => v.id === b.sewaId); if (x) hasil.add(x.penghuniId); });
+    return hasil;
+  };
+  function lencanaTunggak() {
+    const t = menunggakSet();
+    rows.querySelectorAll('tr').forEach(tr => {
+      const cell = tr.children[0], id = idBaris2(tr), nm = cell && cell.querySelector('b');
+      if (!nm || !id || cell.querySelector('.tunggak') || !t.has(id)) return;
+      nm.insertAdjacentHTML('afterend', ' <span class="badge b-bad tunggak">Menunggak</span>');
+    });
+  }
+  TAMBAHAN.push(lencanaTunggak);
+
   function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);
