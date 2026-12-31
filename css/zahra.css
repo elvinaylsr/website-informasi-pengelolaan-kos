@@ -83,3 +83,7 @@ body[data-page="bayar"] .belum-bayar .bar i{display:block;height:100%;background
 body[data-page="bayar"] .grafik{padding:14px 18px;margin-bottom:16px}
 body[data-page="bayar"] .grafik svg{width:100%;height:auto;display:block}
 .g-bar{fill:var(--g)}.g-lbl{fill:var(--mu);font-size:12px}.g-val{fill:var(--tx);font-size:11px;font-weight:600}
+
+/* Judul kolom yang bisa diklik untuk mengurutkan */
+body[data-page="bayar"] th.bisa-urut{cursor:pointer;user-select:none}
+body[data-page="bayar"] th.bisa-urut:hover{color:var(--gd)}

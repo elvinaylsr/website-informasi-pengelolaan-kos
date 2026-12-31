@@ -189,6 +189,28 @@
   }
   TAMBAHAN.push(renderGrafik);
 
+  /* Klik judul kolom untuk mengurutkan tabel; klik sekali lagi untuk membalik arah. */
+  let urutKolom = -1, urutArah = 1;
+  const kepala = Array.from(document.querySelectorAll('thead th'));
+  kepala.forEach((th, i) => {
+    if (i > 5) return;
+    th.dataset.dasar = th.textContent.trim(); th.classList.add('bisa-urut'); th.title = 'Klik untuk mengurutkan';
+    th.onclick = () => {
+      urutArah = urutKolom === i ? -urutArah : 1; urutKolom = i;
+      kepala.forEach((h, j) => { if (j <= 5) h.textContent = h.dataset.dasar + (j === i ? (urutArah > 0 ? ' \u25B2' : ' \u25BC') : ''); });
+      urutkanTabel();
+    };
+  });
+  function urutkanTabel() {
+    if (urutKolom < 0) return;
+    const data = dataBayar(), baris = Array.from(rows.querySelectorAll('tr')).filter(tr => data.get(barisId(tr)));
+    const kunci = tr => { const b = data.get(barisId(tr)); return urutKolom === 1 ? tr.children[1].textContent.trim().toLowerCase() : [b.tanggal, '', b.periode, b.jumlah, b.metode, b.status][urutKolom]; };
+    const urut = baris.slice().sort((a, b) => { const x = kunci(a), y = kunci(b); return (x < y ? -1 : x > y ? 1 : 0) * urutArah; });
+    if (urut.every((tr, i) => tr === baris[i])) return; /* sudah berurutan: jangan ubah DOM agar tidak memicu perulangan */
+    urut.forEach(tr => rows.appendChild(tr));
+  }
+  TAMBAHAN.push(urutkanTabel);
+
   muatFilter();
   function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); TAMBAHAN.forEach(f => f()); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
