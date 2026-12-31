@@ -12,6 +12,7 @@
     bayar: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     profil: '<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M2 21h20M8 8h2M8 12h2M8 16h2"/>',
     setting: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    laporan: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
@@ -36,7 +37,7 @@
 
   /* ---- Sidebar ---- */
   const NAV = [['dashboard', 'Dashboard', 'dashboard.html'], ['kamar', 'Kamar', 'pages/kamar.html'], ['penghuni', 'Penghuni', 'pages/penghuni.html'],
-    ['sewa', 'Penyewaan', 'pages/penyewaan.html'], ['bayar', 'Pembayaran', 'pages/pembayaran.html'], ['profil', 'Profil Kos', 'pages/profil.html'], ['setting', 'Pengaturan', 'pages/pengaturan.html']];
+    ['sewa', 'Penyewaan', 'pages/penyewaan.html'], ['bayar', 'Pembayaran', 'pages/pembayaran.html'], ['laporan', 'Laporan', 'pages/laporan.html'], ['profil', 'Profil Kos', 'pages/profil.html'], ['setting', 'Pengaturan', 'pages/pengaturan.html']];
   const aside = $('#sidebar');
   aside.innerHTML = '<a class="brand" href="' + root + 'dashboard.html"><img src="' + root + 'assets/img/logo.svg" alt="" width="32" height="32"><span>KosKu</span></a><nav>' +
     NAV.map(n => '<a href="' + root + n[2] + '" class="' + (n[0] === page ? 'on' : '') + '">' + ic(n[0]) + '<span>' + n[1] + '</span></a>').join('') +
