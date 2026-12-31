@@ -79,6 +79,24 @@
     K.toast('File CSV berhasil dibuat');
   };
 
+  /* Cetak laporan tahunan: halaman baru berisi tabel rekap dan ringkasan, lalu dialog cetak terbuka. */
+  const tombolCetak = document.createElement('button');
+  tombolCetak.type = 'button'; tombolCetak.className = 'btn'; tombolCetak.id = 'lap-cetak'; tombolCetak.textContent = 'Cetak Laporan';
+  K.$('.lap-aksi').appendChild(tombolCetak);
+  tombolCetak.onclick = () => {
+    const r = data(), t = Rekap.total(r), metode = Rekap.perMetode(DB.get('bayar'), tahun), terbaik = Rekap.bulanTerbaik(r);
+    const w = window.open('', '_blank', 'width=900,height=700');
+    if (!w) return K.toast('Izinkan pop-up browser untuk mencetak laporan', 'err');
+    w.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Laporan Keuangan ' + tahun + '</title><style>body{font-family:Arial,sans-serif;margin:28px;color:#222}h1{margin:0;font-size:21px}p{margin:3px 0;color:#555}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #ccc;padding:7px 9px;font-size:13px}th{background:#f1f3f1;text-align:left}td:nth-child(n+2){text-align:right}</style></head><body>' +
+      '<h1>Laporan Keuangan ' + tahun + ' - ' + K.esc(DB.get('profil').nama) + '</h1><p>' + K.esc(DB.get('profil').alamat) + ' &middot; Dicetak ' + K.tgl(K.today()) + '</p>' +
+      '<table><tr><th>Bulan</th><th>Transaksi</th><th>Lunas</th><th>Diterima</th><th>Belum Lunas</th></tr>' +
+      r.map(x => '<tr><td>' + NAMA_BULAN[x.bulan - 1] + '</td><td>' + x.transaksi + '</td><td>' + x.lunas + '</td><td>' + K.rupiah(x.diterima) + '</td><td>' + K.rupiah(x.belum) + '</td></tr>').join('') +
+      '<tr><th>Total</th><th>' + t.transaksi + '</th><th>' + t.lunas + '</th><th>' + K.rupiah(t.diterima) + '</th><th>' + K.rupiah(t.belum) + '</th></tr></table>' +
+      '<p>Diterima per metode: ' + ['Tunai', 'Transfer', 'E-Wallet'].map(m => m + ' ' + K.rupiah(metode[m] || 0)).join(', ') + '</p>' +
+      '<p>Bulan dengan pemasukan terbesar: ' + (terbaik ? NAMA_BULAN[terbaik.bulan - 1] + ' (' + K.rupiah(terbaik.diterima) + ')' : '-') + '</p></body></html>');
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  };
+
   /*__FITUR__*/
 
   render();
