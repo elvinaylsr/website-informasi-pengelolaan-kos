@@ -236,6 +236,23 @@
   });
   TAMBAHAN.push(tombolBatal);
 
+  /* Cetak laporan: tabel pembayaran yang sedang tampil (sesuai filter) beserta ringkasan totalnya. */
+  const lap = document.createElement('button');
+  lap.type = 'button'; lap.className = 'btn ghost'; lap.id = 'laporan'; lap.textContent = 'Cetak Laporan';
+  exp.after(lap);
+  lap.onclick = () => {
+    const data = dataBayar(), tampil = Array.from(rows.querySelectorAll('tr')).filter(tr => !tr.hidden && data.get(barisId(tr)));
+    if (!tampil.length) return K.toast('Tidak ada data untuk dicetak', 'err');
+    const baris = tampil.map(tr => { const b = data.get(barisId(tr)); return [K.tgl(b.tanggal), tr.children[1].textContent.trim(), K.bulan(b.periode), K.rupiah(b.jumlah), b.metode, b.status, b.jumlah]; });
+    const lunas = baris.filter(r => r[5] === 'Lunas').reduce((s, r) => s + r[6], 0), belum = baris.filter(r => r[5] !== 'Lunas').reduce((s, r) => s + r[6], 0);
+    const filter = [sel.value, selP.value && K.bulan(selP.value)].filter(Boolean).join(', ') || 'Semua data';
+    const w = window.open('', '_blank', 'width=900,height=700');
+    if (!w) return K.toast('Izinkan pop-up browser untuk mencetak laporan', 'err');
+    w.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Laporan Pembayaran</title><style>body{font-family:Arial,sans-serif;margin:28px;color:#222}h1{margin:0;font-size:21px}p{margin:3px 0;color:#555}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #ccc;padding:7px 9px;text-align:left;font-size:13px}th{background:#f1f3f1}</style></head><body><h1>Laporan Pembayaran - ' + K.esc(DB.get('profil').nama) + '</h1><p>Filter: ' + K.esc(filter) + ' &middot; Dicetak ' + K.tgl(K.today()) + '</p><table><tr><th>Tanggal</th><th>Penghuni / Kamar</th><th>Periode</th><th>Jumlah</th><th>Metode</th><th>Status</th></tr>' +
+      baris.map(r => '<tr>' + r.slice(0, 6).map(c => '<td>' + K.esc(c) + '</td>').join('') + '</tr>').join('') + '</table><p><b>Total lunas: ' + K.rupiah(lunas) + '</b></p><p><b>Total belum lunas: ' + K.rupiah(belum) + '</b></p></body></html>');
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  };
+
   muatFilter();
   function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); TAMBAHAN.forEach(f => f()); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
