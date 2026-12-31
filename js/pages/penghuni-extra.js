@@ -3,6 +3,7 @@
   'use strict';
   const bar = document.querySelector('.toolbar'), add = document.querySelector('#add'), rows = document.querySelector('#rows');
   if (!bar || !add || !rows) return;
+  const TAMBAHAN = []; /* fungsi tambahan yang dijalankan ulang setiap tabel digambar ulang */
 
   const sel = document.createElement('select');
   sel.id = 'urut'; sel.setAttribute('aria-label', 'Urutkan penghuni'); sel.style.width = 'auto';
@@ -24,8 +25,9 @@
     /* penghuni yang belum punya kamar ditaruh paling bawah */
     kamar: (a, b) => {
       const ka = teks(a, 3).replace('Kamar', '').trim(), kb = teks(b, 3).replace('Kamar', '').trim();
-      if (a.querySelector('.hint') && !b.querySelector('.hint')) return 1;
-      if (b.querySelector('.hint') && !a.querySelector('.hint')) return -1;
+      const adaA = !!(a.children[3] && a.children[3].querySelector('.badge')), adaB = !!(b.children[3] && b.children[3].querySelector('.badge'));
+      if (adaA && !adaB) return -1;
+      if (!adaA && adaB) return 1;
       return ka.localeCompare(kb, 'id', { numeric: true });
     }
   };
@@ -95,7 +97,7 @@
       if (s) cell.insertAdjacentHTML('beforeend', '<br><small class="hint tgl-masuk">Masuk ' + K.tgl(s.tglMasuk) + '</small>');
     });
   }
-  function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); }
+  function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);
   function urutkan() {
