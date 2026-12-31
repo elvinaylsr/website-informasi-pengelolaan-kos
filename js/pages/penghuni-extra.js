@@ -12,7 +12,7 @@
   exp.type = 'button'; exp.className = 'btn ghost'; exp.id = 'ekspor-ph'; exp.textContent = 'Ekspor CSV';
   const fk = document.createElement('select');
   fk.id = 'fkamar'; fk.setAttribute('aria-label', 'Filter kamar penghuni'); fk.style.width = 'auto';
-  fk.innerHTML = '<option value="">Semua penghuni</option><option value="ada">Sudah punya kamar</option><option value="belum">Belum punya kamar</option>';
+  fk.innerHTML = '<option value="">Semua penghuni</option><option value="ada">Sudah punya kamar</option><option value="belum">Belum punya kamar</option><option value="tunggak">Menunggak pembayaran</option>';
   add.before(sel, fk, exp);
 
   const teks = (tr, i) => (tr.children[i] ? tr.children[i].textContent.trim() : '');
@@ -74,10 +74,10 @@
     K.toast('File CSV berhasil dibuat');
   };
   function filterKamar() {
-    const data = new Map(DB.get('penghuni').map(p => [p.id, p]));
+    const data = new Map(DB.get('penghuni').map(p => [p.id, p])), t = menunggakSet();
     rows.querySelectorAll('tr').forEach(tr => {
       const p = data.get(idBaris2(tr)); if (!p) return;
-      tr.hidden = (fk.value === 'ada' && !p.kamarId) || (fk.value === 'belum' && !!p.kamarId);
+      tr.hidden = (fk.value === 'ada' && !p.kamarId) || (fk.value === 'belum' && !!p.kamarId) || (fk.value === 'tunggak' && !t.has(p.id));
     });
   }
   const cari = document.querySelector('#q'), reset = document.createElement('button');
