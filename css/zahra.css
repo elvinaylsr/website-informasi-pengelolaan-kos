@@ -74,3 +74,7 @@ body[data-page="bayar"] .belum-bayar{padding:14px 18px;margin-bottom:16px}
 body[data-page="bayar"] .bb-judul{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 body[data-page="bayar"] .bb-judul span{color:var(--mu);font-size:12.5px}
 body[data-page="bayar"] .bb-item{display:inline-flex;gap:6px;align-items:center;background:var(--gx);border:1px solid var(--bd);border-radius:99px;padding:4px 6px 4px 12px;margin:4px 6px 0 0;font-size:13px}
+
+/* Batang persentase penyewa yang sudah membayar */
+body[data-page="bayar"] .belum-bayar .bar{height:8px;background:var(--gx);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+body[data-page="bayar"] .belum-bayar .bar i{display:block;height:100%;background:var(--g);border-radius:99px}

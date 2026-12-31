@@ -159,7 +159,8 @@
   }
   function renderPanel() {
     const l = belumBayarBulanIni(), kos = DB.get('profil').nama;
-    const judul = '<div class="bb-judul"><b>Belum membayar bulan ini (' + l.length + ')</b></div>';
+    const aktif = DB.get('sewa').filter(s => s.status === 'Aktif' && s.tglMasuk.slice(0, 7) <= bulanIni()).length, sudah = aktif - l.length, persen = aktif ? Math.round(sudah / aktif * 100) : 0;
+    const judul = '<div class="bb-judul"><b>Belum membayar bulan ini (' + l.length + ')</b><span>Sudah membayar ' + sudah + ' dari ' + aktif + ' penyewa aktif (' + persen + '%)</span></div><div class="bar"><i style="width:' + persen + '%"></i></div>';
     const isi = l.length ? l.map(x => {
       const pesan = 'Halo ' + x.nama + ', ini pengingat dari ' + kos + ': pembayaran kos bulan ' + K.bulan(bulanIni()) + ' belum kami terima. Mohon segera dibayarkan. Terima kasih.';
       return '<span class="bb-item"><b>' + K.esc(x.nama) + '</b> &middot; Kamar ' + K.esc(x.kamar) + (x.hp ? ' <a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + noWa(x.hp) + '?text=' + encodeURIComponent(pesan) + '">WA</a>' : '') + '</span>';
