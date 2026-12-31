@@ -124,3 +124,7 @@ body[data-page="penghuni"] td.act::before,body[data-page="penghuni"] td.empty::b
 body[data-page="laporan"] tfoot th{border-top:2px solid var(--bd);padding:12px 16px;text-align:left}
 body[data-page="laporan"] td:nth-child(n+2),body[data-page="laporan"] th:nth-child(n+2){text-align:right}
 body[data-page="laporan"] #lap-tabel{margin:0}
+
+body[data-page="laporan"] .lap-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+body[data-page="laporan"] .lap-bar label{display:flex;align-items:center;gap:8px;font-weight:600}
+body[data-page="laporan"] .lap-aksi{display:flex;gap:8px}

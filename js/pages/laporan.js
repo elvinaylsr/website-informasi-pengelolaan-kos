@@ -20,6 +20,19 @@
   }
   RENDER.push(renderTabel);
 
+  /* Pilihan tahun dibuat dari data pembayaran, ditambah tahun berjalan. */
+  const bar = document.createElement('div');
+  bar.className = 'lap-bar';
+  bar.innerHTML = '<label>Tahun <select id="lap-tahun" style="width:auto"></select></label><span class="lap-aksi"></span>';
+  box.prepend(bar);
+  const selT = K.$('#lap-tahun');
+  function isiTahun() {
+    const th = new Set(DB.get('bayar').map(b => Number(String(b.periode).slice(0, 4)))); th.add(Number(K.today().slice(0, 4)));
+    selT.innerHTML = Array.from(th).sort((a, b) => b - a).map(y => '<option' + (y === tahun ? ' selected' : '') + '>' + y + '</option>').join('');
+  }
+  selT.onchange = () => { tahun = Number(selT.value); render(); };
+  isiTahun();
+
   /*__FITUR__*/
 
   render();
