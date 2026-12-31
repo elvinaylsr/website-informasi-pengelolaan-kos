@@ -98,3 +98,9 @@ body[data-page="bayar"] td::before{content:attr(data-label);color:var(--mu);font
 body[data-page="bayar"] td.act{justify-content:flex-end}
 body[data-page="bayar"] td.act::before,body[data-page="bayar"] td.empty::before{content:none}
 }
+
+/* Jendela detail penghuni */
+.detail{width:100%;border-collapse:collapse;margin:4px 0 12px}
+.detail td{padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.detail td:first-child{color:var(--mu);width:40%}
+.mb h4{margin:16px 0 4px;font-size:14px}

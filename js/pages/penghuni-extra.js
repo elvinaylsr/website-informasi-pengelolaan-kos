@@ -113,6 +113,30 @@
   }
   TAMBAHAN.push(lencanaTunggak);
 
+  /* Tombol Detail: jendela berisi data lengkap penghuni, kontrak sewa, dan riwayat pembayarannya. */
+  function tombolDetail() {
+    rows.querySelectorAll('tr').forEach(tr => {
+      const ubah = tr.querySelector('button[data-e]'); if (!ubah || tr.querySelector('.dtl')) return;
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'icon-btn dtl'; t.dataset.dtl = ubah.dataset.e; t.title = 'Lihat detail'; t.innerHTML = K.ic('eye');
+      ubah.before(t);
+    });
+  }
+  function detailPenghuni(id) {
+    const p = DB.get('penghuni').find(x => x.id === id); if (!p) return;
+    const k = DB.get('kamar').find(x => x.id === p.kamarId), sewa = DB.get('sewa').filter(s => s.penghuniId === id), s = sewa.find(v => v.status === 'Aktif') || sewa[0];
+    const riwayat = DB.get('bayar').filter(b => sewa.some(v => v.id === b.sewaId)).sort((a, b) => b.periode.localeCompare(a.periode));
+    const data = [['Nama', p.nama], ['No. HP', p.hp], ['Pekerjaan', p.pekerjaan], ['Kamar', k ? k.nomor + ' (' + k.tipe + ') - ' + K.rupiah(k.harga) + ' / bulan' : 'Belum menempati kamar'],
+      ['Tanggal masuk', s ? K.tgl(s.tglMasuk) : '-'], ['Kontrak berakhir', s ? K.tgl(K.addMonths(s.tglMasuk, s.durasi)) : '-']];
+    K.openModal({
+      title: 'Detail Penghuni', ok: null,
+      body: '<table class="detail">' + data.map(r => '<tr><td>' + r[0] + '</td><td><b>' + K.esc(r[1]) + '</b></td></tr>').join('') + '</table><h4>Riwayat pembayaran</h4>' +
+        (riwayat.length ? '<table class="detail">' + riwayat.map(b => '<tr><td>' + K.bulan(b.periode) + '</td><td>' + K.rupiah(b.jumlah) + '</td><td>' + K.badge(b.status) + '</td></tr>').join('') + '</table>' : '<p class="hint">Belum ada pembayaran tercatat.</p>')
+    });
+  }
+  rows.addEventListener('click', e => { const t = e.target.closest('button[data-dtl]'); if (t) detailPenghuni(Number(t.dataset.dtl)); });
+  TAMBAHAN.push(tombolDetail);
+
   function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);
