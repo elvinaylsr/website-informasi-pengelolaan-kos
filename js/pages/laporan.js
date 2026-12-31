@@ -33,6 +33,17 @@
   selT.onchange = () => { tahun = Number(selT.value); render(); };
   isiTahun();
 
+  /* Kartu ringkasan tahunan dan rincian per metode pembayaran. */
+  function renderRingkas() {
+    const r = data(), t = Rekap.total(r), terbaik = Rekap.bulanTerbaik(r), metode = Rekap.perMetode(DB.get('bayar'), tahun);
+    const aktif = r.filter(x => x.diterima > 0).length;
+    const kartu = [['Total Diterima ' + tahun, K.rupiah(t.diterima)], ['Belum Lunas', K.rupiah(t.belum)],
+      ['Rata-rata per Bulan', K.rupiah(aktif ? Math.round(t.diterima / aktif) : 0)], ['Bulan Terbaik', terbaik ? NAMA_BULAN[terbaik.bulan - 1] : '-']];
+    bagian.ringkas.innerHTML = '<div class="cards">' + kartu.map(k => '<div class="card stat"><div><b>' + K.esc(k[1]) + '</b><small>' + k[0] + '</small></div></div>').join('') + '</div>' +
+      '<div class="ringkas"><span>Diterima per metode:</span>' + ['Tunai', 'Transfer', 'E-Wallet'].map(m => '<b class="chip-m">' + m + ' &middot; ' + K.rupiah(metode[m] || 0) + '</b>').join('') + '</div>';
+  }
+  RENDER.push(renderRingkas);
+
   /*__FITUR__*/
 
   render();
