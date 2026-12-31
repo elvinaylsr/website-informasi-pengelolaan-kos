@@ -140,6 +140,20 @@
   rows.addEventListener('click', e => { const t = e.target.closest('button[data-dtl]'); if (t) detailPenghuni(Number(t.dataset.dtl)); });
   TAMBAHAN.push(tombolDetail);
 
+  /* Peringatan kontrak: lencana kuning jika berakhir dalam 30 hari, merah jika sudah lewat. */
+  function lencanaKontrak() {
+    const sewa = DB.get('sewa');
+    rows.querySelectorAll('tr').forEach(tr => {
+      const cell = tr.children[0], id = idBaris2(tr);
+      if (!cell || !id || cell.querySelector('.kontrak')) return;
+      const s = sewa.find(x => x.penghuniId === id && x.status === 'Aktif'); if (!s) return;
+      const sisa = Math.ceil((new Date(K.addMonths(s.tglMasuk, s.durasi) + 'T00:00:00') - new Date(K.today() + 'T00:00:00')) / 864e5);
+      if (sisa < 0) cell.insertAdjacentHTML('beforeend', '<br><span class="badge b-bad kontrak">Kontrak sudah berakhir</span>');
+      else if (sisa <= 30) cell.insertAdjacentHTML('beforeend', '<br><span class="badge b-warn kontrak">Berakhir ' + sisa + ' hari lagi</span>');
+    });
+  }
+  TAMBAHAN.push(lencanaKontrak);
+
   function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);
