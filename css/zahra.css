@@ -87,3 +87,14 @@ body[data-page="bayar"] .grafik svg{width:100%;height:auto;display:block}
 /* Judul kolom yang bisa diklik untuk mengurutkan */
 body[data-page="bayar"] th.bisa-urut{cursor:pointer;user-select:none}
 body[data-page="bayar"] th.bisa-urut:hover{color:var(--gd)}
+
+/* Tabel pembayaran menjadi kartu di layar HP */
+@media(max-width:600px){
+body[data-page="bayar"] thead{display:none}
+body[data-page="bayar"] table,body[data-page="bayar"] tbody,body[data-page="bayar"] tr,body[data-page="bayar"] td{display:block;width:100%}
+body[data-page="bayar"] tbody tr{border:1px solid var(--bd);border-radius:12px;margin:10px 0;padding:6px 12px}
+body[data-page="bayar"] td{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border:0;text-align:right}
+body[data-page="bayar"] td::before{content:attr(data-label);color:var(--mu);font-size:12px;text-align:left}
+body[data-page="bayar"] td.act{justify-content:flex-end}
+body[data-page="bayar"] td.act::before,body[data-page="bayar"] td.empty::before{content:none}
+}
