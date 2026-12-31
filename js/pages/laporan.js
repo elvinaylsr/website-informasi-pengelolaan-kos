@@ -62,6 +62,23 @@
   }
   RENDER.push(renderGrafik);
 
+  /* Ekspor rekap tahunan ke CSV (dapat dibuka di Excel). */
+  const csv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const tombolCsv = document.createElement('button');
+  tombolCsv.type = 'button'; tombolCsv.className = 'btn ghost'; tombolCsv.id = 'lap-csv'; tombolCsv.textContent = 'Ekspor CSV';
+  K.$('.lap-aksi').appendChild(tombolCsv);
+  tombolCsv.onclick = () => {
+    const r = data(), t = Rekap.total(r);
+    const baris = [['Bulan', 'Transaksi', 'Lunas', 'Diterima (Rp)', 'Belum Lunas (Rp)']]
+      .concat(r.map(x => [NAMA_BULAN[x.bulan - 1], x.transaksi, x.lunas, x.diterima, x.belum]))
+      .concat([['Total ' + tahun, t.transaksi, t.lunas, t.diterima, t.belum]]);
+    const blob = new Blob(['\ufeff' + baris.map(b => b.map(csv).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'laporan-kosku-' + tahun + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    K.toast('File CSV berhasil dibuat');
+  };
+
   /*__FITUR__*/
 
   render();
