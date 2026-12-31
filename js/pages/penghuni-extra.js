@@ -181,6 +181,13 @@
   });
   TAMBAHAN.push(tandaiHp);
 
+  /* Memberi label kolom pada tiap sel agar tabel bisa tampil sebagai kartu di layar HP (lihat css/zahra.css). */
+  function labelKolom() {
+    const th = Array.from(document.querySelectorAll('thead th')).map(t => t.textContent.trim());
+    rows.querySelectorAll('tr').forEach(tr => Array.from(tr.children).forEach((td, i) => { if (th[i] && !td.dataset.label && !td.classList.contains('empty')) td.dataset.label = th[i]; }));
+  }
+  TAMBAHAN.push(labelKolom);
+
   function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);

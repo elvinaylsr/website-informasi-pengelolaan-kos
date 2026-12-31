@@ -108,3 +108,14 @@ body[data-page="bayar"] td.act::before,body[data-page="bayar"] td.empty::before{
 /* Nomor HP yang bisa diklik untuk disalin */
 body[data-page="penghuni"] td.salin-hp{cursor:copy}
 body[data-page="penghuni"] td.salin-hp:hover{color:var(--gd);text-decoration:underline dotted}
+
+/* Tabel penghuni menjadi kartu di layar HP */
+@media(max-width:600px){
+body[data-page="penghuni"] thead{display:none}
+body[data-page="penghuni"] table,body[data-page="penghuni"] tbody,body[data-page="penghuni"] tr,body[data-page="penghuni"] td{display:block;width:100%}
+body[data-page="penghuni"] tbody tr{border:1px solid var(--bd);border-radius:12px;margin:10px 0;padding:6px 12px}
+body[data-page="penghuni"] td{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border:0;text-align:right}
+body[data-page="penghuni"] td::before{content:attr(data-label);color:var(--mu);font-size:12px;text-align:left}
+body[data-page="penghuni"] td.act{justify-content:flex-end;flex-wrap:wrap}
+body[data-page="penghuni"] td.act::before,body[data-page="penghuni"] td.empty::before{content:none}
+}
