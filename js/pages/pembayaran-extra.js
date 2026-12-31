@@ -155,18 +155,29 @@
   function belumBayarBulanIni() {
     const bln = bulanIni(), bayar = DB.get('bayar'), ph = new Map(DB.get('penghuni').map(p => [p.id, p])), kamar = DB.get('kamar');
     return DB.get('sewa').filter(s => s.status === 'Aktif' && s.tglMasuk.slice(0, 7) <= bln && !bayar.some(b => b.sewaId === s.id && b.periode === bln && b.status === 'Lunas'))
-      .map(s => { const p = ph.get(s.penghuniId) || {}; return { nama: p.nama || '-', hp: p.hp, kamar: (kamar.find(k => k.id === p.kamarId) || {}).nomor || '-' }; });
+      .map(s => { const p = ph.get(s.penghuniId) || {}, k = kamar.find(x => x.id === p.kamarId) || {}; return { nama: p.nama || '-', hp: p.hp, kamar: k.nomor || '-', harga: k.harga || 0 }; });
   }
   function renderPanel() {
     const l = belumBayarBulanIni(), kos = DB.get('profil').nama;
     const aktif = DB.get('sewa').filter(s => s.status === 'Aktif' && s.tglMasuk.slice(0, 7) <= bulanIni()).length, sudah = aktif - l.length, persen = aktif ? Math.round(sudah / aktif * 100) : 0;
-    const judul = '<div class="bb-judul"><b>Belum membayar bulan ini (' + l.length + ')</b><span>Sudah membayar ' + sudah + ' dari ' + aktif + ' penyewa aktif (' + persen + '%)</span></div><div class="bar"><i style="width:' + persen + '%"></i></div>';
+    const judul = '<div class="bb-judul"><b>Belum membayar bulan ini (' + l.length + ')</b><span>Sudah membayar ' + sudah + ' dari ' + aktif + ' penyewa aktif (' + persen + '%)</span>' + (l.length ? '<button type="button" class="btn ghost" id="salin-tagih">Salin daftar</button>' : '') + '</div><div class="bar"><i style="width:' + persen + '%"></i></div>';
     const isi = l.length ? l.map(x => {
       const pesan = 'Halo ' + x.nama + ', ini pengingat dari ' + kos + ': pembayaran kos bulan ' + K.bulan(bulanIni()) + ' belum kami terima. Mohon segera dibayarkan. Terima kasih.';
       return '<span class="bb-item"><b>' + K.esc(x.nama) + '</b> &middot; Kamar ' + K.esc(x.kamar) + (x.hp ? ' <a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + noWa(x.hp) + '?text=' + encodeURIComponent(pesan) + '">WA</a>' : '') + '</span>';
     }).join('') : '<p class="hint">Semua penyewa aktif sudah membayar bulan ini.</p>';
     panel.innerHTML = judul + isi;
   }
+  /* Menyalin daftar penagihan sebagai teks, siap ditempel ke WhatsApp atau catatan. */
+  const salinTeks = async t => {
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) { /* abaikan */ } a.remove(); }
+  };
+  panel.addEventListener('click', async e => {
+    if (!e.target.closest('#salin-tagih')) return;
+    const l = belumBayarBulanIni();
+    await salinTeks('Belum membayar ' + K.bulan(bulanIni()) + ':\n' + l.map((x, i) => (i + 1) + '. ' + x.nama + ' (Kamar ' + x.kamar + ') - ' + K.rupiah(x.harga)).join('\n'));
+    K.toast('Daftar penagihan disalin');
+  });
   TAMBAHAN.push(renderPanel);
 
   /* Grafik batang pemasukan (status Lunas) selama 6 bulan terakhir, digambar dengan SVG. */
