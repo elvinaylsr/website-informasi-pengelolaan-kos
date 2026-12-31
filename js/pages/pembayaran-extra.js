@@ -15,6 +15,7 @@
 
   /* Filter: sembunyikan baris tabel yang statusnya tidak cocok. Dijalankan ulang saat tabel digambar ulang. */
   const rows = document.querySelector('#rows');
+  const TAMBAHAN = []; /* fungsi tambahan yang dijalankan ulang setiap tabel digambar ulang */
   const dataBayar = () => new Map(DB.get('bayar').map(b => [b.id, b]));
   const barisId = tr => { const b = tr.querySelector('button[data-e]'); return b ? Number(b.dataset.e) : 0; };
   /* Keterangan di bawah tabel: jumlah transaksi yang tampil dan total nominalnya. */
@@ -146,8 +147,29 @@
   const tampilReset = () => { reset.style.display = (sel.value || selP.value || cari.value) ? '' : 'none'; };
   reset.onclick = () => { const adaCari = cari.value; sel.value = ''; selP.value = ''; cari.value = ''; simpanFilter(); if (adaCari) cari.dispatchEvent(new Event('input')); terapkan(); tampilReset(); };
   cari.addEventListener('input', tampilReset);
+  /* Panel "Belum membayar bulan ini": penyewa aktif yang belum punya pembayaran lunas pada bulan berjalan. */
+  const panel = document.createElement('div');
+  panel.className = 'belum-bayar card';
+  ring.after(panel);
+  const bulanIni = () => K.today().slice(0, 7);
+  function belumBayarBulanIni() {
+    const bln = bulanIni(), bayar = DB.get('bayar'), ph = new Map(DB.get('penghuni').map(p => [p.id, p])), kamar = DB.get('kamar');
+    return DB.get('sewa').filter(s => s.status === 'Aktif' && s.tglMasuk.slice(0, 7) <= bln && !bayar.some(b => b.sewaId === s.id && b.periode === bln && b.status === 'Lunas'))
+      .map(s => { const p = ph.get(s.penghuniId) || {}; return { nama: p.nama || '-', hp: p.hp, kamar: (kamar.find(k => k.id === p.kamarId) || {}).nomor || '-' }; });
+  }
+  function renderPanel() {
+    const l = belumBayarBulanIni(), kos = DB.get('profil').nama;
+    const judul = '<div class="bb-judul"><b>Belum membayar bulan ini (' + l.length + ')</b></div>';
+    const isi = l.length ? l.map(x => {
+      const pesan = 'Halo ' + x.nama + ', ini pengingat dari ' + kos + ': pembayaran kos bulan ' + K.bulan(bulanIni()) + ' belum kami terima. Mohon segera dibayarkan. Terima kasih.';
+      return '<span class="bb-item"><b>' + K.esc(x.nama) + '</b> &middot; Kamar ' + K.esc(x.kamar) + (x.hp ? ' <a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + noWa(x.hp) + '?text=' + encodeURIComponent(pesan) + '">WA</a>' : '') + '</span>';
+    }).join('') : '<p class="hint">Semua penyewa aktif sudah membayar bulan ini.</p>';
+    panel.innerHTML = judul + isi;
+  }
+  TAMBAHAN.push(renderPanel);
+
   muatFilter();
-  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); }
+  function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); TAMBAHAN.forEach(f => f()); }
   new MutationObserver(sinkron).observe(rows, { childList: true });
   sinkron(); tampilReset();
 
