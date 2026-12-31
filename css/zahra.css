@@ -136,3 +136,6 @@ body[data-page="laporan"] #lap-grafik{padding:14px 18px;margin-bottom:16px}
 body[data-page="laporan"] #lap-grafik svg{width:100%;height:auto;display:block}
 body[data-page="laporan"] .bb-judul{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 body[data-page="laporan"] .bb-judul span{color:var(--mu);font-size:12.5px}
+
+body[data-page="laporan"] .naik{color:var(--gd);font-weight:700}
+body[data-page="laporan"] .turun{color:var(--red);font-weight:700}

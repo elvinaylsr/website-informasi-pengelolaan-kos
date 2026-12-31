@@ -11,12 +11,15 @@
   const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   const data = () => Rekap.bulanan(DB.get('bayar'), tahun);
 
+  /* Penanda naik atau turun dibanding bulan sebelumnya. */
+  const penanda = p => p === null ? '<span class="hint">-</span>' : p > 0 ? '<span class="naik">\u25B2 ' + p + '%</span>' : p < 0 ? '<span class="turun">\u25BC ' + Math.abs(p) + '%</span>' : '<span class="hint">0%</span>';
+
   /* Tabel rekap per bulan beserta baris total tahunan. */
   function renderTabel() {
     const r = data(), t = Rekap.total(r);
-    bagian.tabel.innerHTML = '<table><thead><tr><th>Bulan</th><th>Transaksi</th><th>Lunas</th><th>Diterima</th><th>Belum Lunas</th></tr></thead><tbody>' +
-      r.map(x => '<tr><td>' + NAMA_BULAN[x.bulan - 1] + '</td><td>' + x.transaksi + '</td><td>' + x.lunas + '</td><td>' + K.rupiah(x.diterima) + '</td><td>' + K.rupiah(x.belum) + '</td></tr>').join('') +
-      '</tbody><tfoot><tr><th>Total ' + tahun + '</th><th>' + t.transaksi + '</th><th>' + t.lunas + '</th><th>' + K.rupiah(t.diterima) + '</th><th>' + K.rupiah(t.belum) + '</th></tr></tfoot></table>';
+    bagian.tabel.innerHTML = '<table><thead><tr><th>Bulan</th><th>Transaksi</th><th>Lunas</th><th>Diterima</th><th>Belum Lunas</th><th>Perubahan</th></tr></thead><tbody>' +
+      r.map((x, i) => '<tr><td>' + NAMA_BULAN[x.bulan - 1] + '</td><td>' + x.transaksi + '</td><td>' + x.lunas + '</td><td>' + K.rupiah(x.diterima) + '</td><td>' + K.rupiah(x.belum) + '</td><td>' + penanda(Rekap.perubahan(x.diterima, i ? r[i - 1].diterima : 0)) + '</td></tr>').join('') +
+      '</tbody><tfoot><tr><th>Total ' + tahun + '</th><th>' + t.transaksi + '</th><th>' + t.lunas + '</th><th>' + K.rupiah(t.diterima) + '</th><th>' + K.rupiah(t.belum) + '</th><th></th></tr></tfoot></table>';
   }
   RENDER.push(renderTabel);
 
