@@ -169,6 +169,26 @@
   }
   TAMBAHAN.push(renderPanel);
 
+  /* Grafik batang pemasukan (status Lunas) selama 6 bulan terakhir, digambar dengan SVG. */
+  const grafik = document.createElement('div');
+  grafik.className = 'grafik card';
+  panel.after(grafik);
+  const NAMA_BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const singkat = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + ' jt' : Math.round(v / 1000) + ' rb';
+  function renderGrafik() {
+    const t = bulanIni().split('-').map(Number), data = [];
+    for (let i = 5; i >= 0; i--) { const d = new Date(t[0], t[1] - 1 - i, 1); data.push({ p: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), l: NAMA_BLN[d.getMonth()], v: 0 }); }
+    DB.get('bayar').filter(b => b.status === 'Lunas').forEach(b => { const x = data.find(d => d.p === b.periode); if (x) x.v += b.jumlah; });
+    const maks = Math.max.apply(null, data.map(d => d.v)) || 1;
+    const bars = data.map((d, i) => {
+      const x = 20 + i * 90, h = Math.round(d.v / maks * 100);
+      return '<rect class="g-bar" x="' + x + '" y="' + (115 - h) + '" width="54" height="' + h + '" rx="6"/><text class="g-lbl" x="' + (x + 27) + '" y="136" text-anchor="middle">' + d.l + '</text>' +
+        '<text class="g-val" x="' + (x + 27) + '" y="' + (108 - h) + '" text-anchor="middle">' + (d.v ? 'Rp ' + singkat(d.v) : '') + '</text>';
+    }).join('');
+    grafik.innerHTML = '<div class="bb-judul"><b>Pemasukan 6 bulan terakhir</b><span>Hanya pembayaran berstatus Lunas</span></div><svg viewBox="0 0 560 150" role="img" aria-label="Grafik batang pemasukan 6 bulan terakhir">' + bars + '</svg>';
+  }
+  TAMBAHAN.push(renderGrafik);
+
   muatFilter();
   function sinkron() { isiPeriode(); terapkan(); tombolLunas(); ringkasan(); penandaTerlambat(); tombolWa(); tombolKuitansi(); TAMBAHAN.forEach(f => f()); }
   new MutationObserver(sinkron).observe(rows, { childList: true });

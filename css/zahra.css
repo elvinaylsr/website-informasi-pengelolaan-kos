@@ -78,3 +78,8 @@ body[data-page="bayar"] .bb-item{display:inline-flex;gap:6px;align-items:center;
 /* Batang persentase penyewa yang sudah membayar */
 body[data-page="bayar"] .belum-bayar .bar{height:8px;background:var(--gx);border-radius:99px;overflow:hidden;margin:6px 0 10px}
 body[data-page="bayar"] .belum-bayar .bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+
+/* Grafik pemasukan 6 bulan */
+body[data-page="bayar"] .grafik{padding:14px 18px;margin-bottom:16px}
+body[data-page="bayar"] .grafik svg{width:100%;height:auto;display:block}
+.g-bar{fill:var(--g)}.g-lbl{fill:var(--mu);font-size:12px}.g-val{fill:var(--tx);font-size:11px;font-weight:600}
