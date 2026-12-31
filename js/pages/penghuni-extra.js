@@ -94,7 +94,10 @@
       const cell = tr.children[0], id = idBaris2(tr);
       if (!cell || !id || cell.querySelector('.tgl-masuk')) return;
       const s = sewa.find(x => x.penghuniId === id && x.status === 'Aktif') || sewa.find(x => x.penghuniId === id);
-      if (s) cell.insertAdjacentHTML('beforeend', '<br><small class="hint tgl-masuk">Masuk ' + K.tgl(s.tglMasuk) + '</small>');
+      if (s) {
+        const bln = Math.max(0, Math.floor((new Date(K.today() + 'T00:00:00') - new Date(s.tglMasuk + 'T00:00:00')) / 864e5 / 30.4));
+        cell.insertAdjacentHTML('beforeend', '<br><small class="hint tgl-masuk">Masuk ' + K.tgl(s.tglMasuk) + ' &middot; ' + (bln ? bln + ' bulan' : 'baru masuk') + '<br>Kontrak s.d. ' + K.tgl(K.addMonths(s.tglMasuk, s.durasi)) + '</small>');
+      }
     });
   }
   /* Lencana "Menunggak" bagi penghuni yang masih punya pembayaran berstatus Belum Lunas. */
