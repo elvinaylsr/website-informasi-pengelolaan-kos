@@ -131,3 +131,8 @@ body[data-page="laporan"] .lap-aksi{display:flex;gap:8px}
 
 body[data-page="laporan"] .ringkas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 16px;color:var(--mu)}
 body[data-page="laporan"] .chip-m{background:var(--gl);color:var(--gd);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
+
+body[data-page="laporan"] #lap-grafik{padding:14px 18px;margin-bottom:16px}
+body[data-page="laporan"] #lap-grafik svg{width:100%;height:auto;display:block}
+body[data-page="laporan"] .bb-judul{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+body[data-page="laporan"] .bb-judul span{color:var(--mu);font-size:12.5px}

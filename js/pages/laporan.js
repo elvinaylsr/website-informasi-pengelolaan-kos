@@ -44,6 +44,21 @@
   }
   RENDER.push(renderRingkas);
 
+  /* Grafik batang 12 bulan, digambar dengan SVG. */
+  const SINGKAT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const ringkasUang = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + ' jt' : Math.round(v / 1000) + ' rb';
+  function renderGrafik() {
+    const r = data(), maks = Math.max.apply(null, r.map(x => x.diterima)) || 1;
+    const batang = r.map((x, i) => {
+      const px = 14 + i * 50, h = Math.round(x.diterima / maks * 110);
+      return '<rect class="g-bar" x="' + px + '" y="' + (130 - h) + '" width="34" height="' + h + '" rx="5"/><text class="g-lbl" x="' + (px + 17) + '" y="150" text-anchor="middle">' + SINGKAT[i] + '</text>' +
+        (x.diterima ? '<text class="g-val" x="' + (px + 17) + '" y="' + (123 - h) + '" text-anchor="middle">' + ringkasUang(x.diterima) + '</text>' : '');
+    }).join('');
+    bagian.grafik.innerHTML = '<div class="bb-judul"><b>Pemasukan per bulan ' + tahun + '</b><span>Hanya pembayaran berstatus Lunas</span></div>' +
+      '<svg viewBox="0 0 620 160" role="img" aria-label="Grafik batang pemasukan per bulan tahun ' + tahun + '">' + batang + '</svg>';
+  }
+  RENDER.push(renderGrafik);
+
   /*__FITUR__*/
 
   render();
