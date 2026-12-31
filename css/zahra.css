@@ -104,3 +104,7 @@ body[data-page="bayar"] td.act::before,body[data-page="bayar"] td.empty::before{
 .detail td{padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
 .detail td:first-child{color:var(--mu);width:40%}
 .mb h4{margin:16px 0 4px;font-size:14px}
+
+/* Nomor HP yang bisa diklik untuk disalin */
+body[data-page="penghuni"] td.salin-hp{cursor:copy}
+body[data-page="penghuni"] td.salin-hp:hover{color:var(--gd);text-decoration:underline dotted}

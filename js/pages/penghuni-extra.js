@@ -170,6 +170,17 @@
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
   };
 
+  /* Klik nomor HP untuk menyalinnya ke papan klip. */
+  function tandaiHp() { rows.querySelectorAll('tr').forEach(tr => { const td = tr.children[1]; if (td && idBaris2(tr) && !td.classList.contains('salin-hp')) { td.classList.add('salin-hp'); td.title = 'Klik untuk menyalin nomor'; } }); }
+  rows.addEventListener('click', async e => {
+    const td = e.target.closest('td.salin-hp'); if (!td) return;
+    const nomor = td.textContent.trim();
+    try { await navigator.clipboard.writeText(nomor); }
+    catch (x) { const a = document.createElement('textarea'); a.value = nomor; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (y) { /* abaikan */ } a.remove(); }
+    K.toast('Nomor ' + nomor + ' disalin');
+  });
+  TAMBAHAN.push(tandaiHp);
+
   function sinkron() { urutkan(); filterKamar(); ringkasan(); infoTabel(); tombolWa(); tanggalMasuk(); TAMBAHAN.forEach(f => f()); }
 
   const obs = new MutationObserver(sinkron);
