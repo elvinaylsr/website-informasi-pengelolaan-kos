@@ -303,3 +303,7 @@ body[data-page="dashboard"] .top p{font-size:13.5px;margin-top:2px}
 .remind h2{background:#f3f9f5;border-bottom:1px solid var(--bd);border-radius:0 12px 0 0;padding:14px 18px}
 .remind h2 a{background:#56856f;color:#fff;padding:6px 12px;border-radius:99px;font-size:12.5px}
 .remind h2 a:hover{background:#3f6b55;text-decoration:none}
+
+/* Okupansi */
+body[data-page="dashboard"] .card.pad .bar{height:12px}
+body[data-page="dashboard"] .card.pad>b{font-size:15px;color:#2f5a45;margin-right:6px}
