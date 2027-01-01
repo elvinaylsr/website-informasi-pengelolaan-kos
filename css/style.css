@@ -288,9 +288,9 @@ input:user-valid{border-color:var(--g)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media(prefers-color-scheme:dark){
- :root{--tx:#e8eee9;--mu:#9aa89d;--bd:#2c372f;--bg:#141a16;--gl:#1f2d24;--gx:#1a221d}
- aside,.card,.modal,input,select,textarea,.btn.ghost{background:#1b231e}
- .top{background:rgba(20,26,22,.85)}
+ :root:not(:has(body.auth)){--tx:#e8eee9;--mu:#9aa89d;--bd:#2c372f;--bg:#141a16;--gl:#1f2d24;--gx:#1a221d}
+ body:not(.auth) :is(aside,.card,.modal,input,select,textarea,.btn.ghost){background:#1b231e}
+ body:not(.auth) .top{background:rgba(20,26,22,.85)}
 }
 
 @media print{aside,.menu,.btn,.toolbar{display:none}main{margin:0;padding:0}.card{box-shadow:none}}
