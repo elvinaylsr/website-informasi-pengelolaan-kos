@@ -360,40 +360,4 @@ body[data-page="kamar"] .act .icon-btn{background:#f3f9f5;margin-left:4px}
 body[data-page="kamar"] .act .icon-btn:hover{background:#dcebe1}
 body[data-page="kamar"] .act .icon-btn.danger:hover{background:#f6e4e1}
 
-/* Halaman keluhan */
-body[data-page="keluhan"] td small{display:block;color:var(--mu);font-size:12px}
-body[data-page="keluhan"] .maju{padding:4px 10px;font-size:12.5px;margin-right:4px}
-
-/* Filter, grafik kategori pada halaman keluhan */
-body[data-page="keluhan"] .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-body[data-page="keluhan"] .chip{font:inherit;border:1px solid var(--bd);background:#fff;color:var(--mu);padding:6px 14px;border-radius:99px;cursor:pointer}
-body[data-page="keluhan"] .chip b{color:var(--tx);margin-left:4px}
-body[data-page="keluhan"] .chip.on{background:var(--gl);border-color:#cfdccf;color:var(--gd);font-weight:600}
-body[data-page="keluhan"] .kat{margin-top:16px}
-body[data-page="keluhan"] .kat-baris{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;margin-top:10px}
-body[data-page="keluhan"] .kat-baris b{text-align:right}
-
-/* Ringkasan hunian per tipe pada halaman kamar */
-body[data-page="kamar"] .hunian{margin-bottom:16px}
-body[data-page="kamar"] .hunian .table-wrap{margin:0}
-body[data-page="kamar"] .hun-bar{display:flex;align-items:center;gap:8px;min-width:120px}
-body[data-page="kamar"] .hun-bar .bar{flex:1}
-body[data-page="kamar"] .hun-bar span{font-weight:600;min-width:38px;text-align:right}
-body[data-page="kamar"] tfoot th{border-top:2px solid var(--bd);padding:12px 14px;text-align:left;text-transform:none;font-size:14px;color:var(--tx)}
-body[data-page="kamar"] .hun-siap{padding:12px 18px 16px;color:var(--mu);border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-body[data-page="kamar"] .chip-m{background:var(--gl);color:var(--gd);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
-
-/* Daftar sewa yang perlu ditindaklanjuti pada halaman penyewaan */
-body[data-page="sewa"] .sewa-info{margin-bottom:16px;border-left:4px solid var(--amb)}
-body[data-page="sewa"] .sewa-info.aman{border-left-color:var(--g)}
-body[data-page="sewa"] .sewa-info .table-wrap{margin:0}
-body[data-page="sewa"] .kecil{padding:4px 10px;font-size:12.5px;margin-left:4px}
-
-/* Kartu tambahan di dashboard */
-.dash-extra{grid-template-columns:1fr 1fr}
-@media(max-width:900px){.dash-extra{grid-template-columns:1fr}}
-
-/* Kartu cadangan pada halaman pengaturan */
-body[data-page="setting"] .masalah{margin:8px 0 0 18px}
-body[data-page="setting"] .masalah li{margin:3px 0}
-body[data-page="setting"] #cadangan label.btn{cursor:pointer}
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; }
