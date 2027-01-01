@@ -24,6 +24,7 @@
   const DB = {
     get(key) {
       try { const v = localStorage.getItem(PREFIX + key); if (v) return JSON.parse(v); } catch (e) { /* abaikan */ }
+      if (!(key in seed)) return [];
       const d = JSON.parse(JSON.stringify(seed[key]));
       DB.set(key, d);
       return d;
