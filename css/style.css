@@ -333,3 +333,8 @@ nav a.on .ic{color:#2f5a45}
 
 /* Brand sidebar */
 aside .brand{color:#2f5a45;border-bottom:1px solid var(--bd);margin-bottom:16px;padding-bottom:18px}
+
+/* Akun sidebar */
+aside .me{background:#eef6f0;border:1px solid var(--bd)}
+aside .me .role-tag{background:#56856f;color:#fff}
+aside .logout:hover{background:#f6e4e1;border-color:#e5bdb7;color:#b85c52}
