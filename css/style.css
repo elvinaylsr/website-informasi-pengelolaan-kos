@@ -363,3 +363,5 @@ body[data-page="kamar"] .act .icon-btn.danger:hover{background:#f6e4e1}
 a:focus-visible, button:focus-visible { outline: 2px solid currentColor; }
 
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid currentColor; }
+
+button:disabled { opacity: .55; cursor: not-allowed; }
