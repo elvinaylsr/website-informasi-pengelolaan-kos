@@ -12,6 +12,7 @@
     bayar: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     profil: '<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M2 21h20M8 8h2M8 12h2M8 16h2"/>',
     setting: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    keluhan: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     laporan: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
@@ -43,7 +44,7 @@
 
   /* ---- Sidebar ---- */
   const NAV = [['dashboard', 'Dashboard', 'dashboard.html'], ['kamar', 'Kamar', 'pages/kamar.html'], ['penghuni', 'Penghuni', 'pages/penghuni.html'],
-    ['sewa', 'Penyewaan', 'pages/penyewaan.html'], ['bayar', 'Pembayaran', 'pages/pembayaran.html'], ['laporan', 'Laporan', 'pages/laporan.html'], ['profil', 'Profil Kos', 'pages/profil.html'], ['setting', 'Pengaturan', 'pages/pengaturan.html']];
+    ['sewa', 'Penyewaan', 'pages/penyewaan.html'], ['bayar', 'Pembayaran', 'pages/pembayaran.html'], ['laporan', 'Laporan', 'pages/laporan.html'], ['keluhan', 'Keluhan', 'pages/keluhan.html'], ['profil', 'Profil Kos', 'pages/profil.html'], ['setting', 'Pengaturan', 'pages/pengaturan.html']];
   const aside = $('#sidebar');
   aside.innerHTML = '<a class="brand" href="' + root + 'dashboard.html"><img src="' + root + 'assets/img/logo.svg" alt="" width="32" height="32"><span>KosKu</span></a><nav>' +
     NAV.map(n => '<a href="' + root + n[2] + '" class="' + (n[0] === page ? 'on' : '') + '">' + ic(n[0]) + '<span>' + n[1] + '</span></a>').join('') +
@@ -81,9 +82,10 @@
 
     function renderBody() {
       if (c.top) $('#top').innerHTML = c.top();
-      const rows = list().filter(r => !q || c.text(r).toLowerCase().includes(q));
+      let rows = list().filter(r => (!q || c.text(r).toLowerCase().includes(q)) && (!c.saring || c.saring(r)));
+      if (c.urut) rows = c.urut(rows);
       $('#rows').innerHTML = rows.length ? rows.map(r => '<tr>' + c.cols.map(x => '<td>' + (x.html ? x.html(r) : esc(r[x.k])) + '</td>').join('') +
-        '<td class="act">' + (c.view ? '<button class="icon-btn" data-v="' + r.id + '" title="Lihat">' + ic('eye') + '</button>' : '') +
+        '<td class="act">' + (c.aksi ? c.aksi(r) : '') + (c.view ? '<button class="icon-btn" data-v="' + r.id + '" title="Lihat">' + ic('eye') + '</button>' : '') +
         '<button class="icon-btn" data-e="' + r.id + '" title="Edit">' + ic('edit') + '</button><button class="icon-btn danger" data-d="' + r.id + '" title="Hapus">' + ic('trash') + '</button></td></tr>').join('')
         : '<tr><td colspan="' + (c.cols.length + 1) + '" class="empty">Belum ada data.</td></tr>';
     }
@@ -127,6 +129,7 @@
       }
     });
     renderBody();
+    return { render: renderBody };
   }
 
   const fl = window.Auth && Auth.takeFlash();
