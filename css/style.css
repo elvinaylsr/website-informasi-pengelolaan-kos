@@ -325,3 +325,8 @@ body[data-page="dashboard"] .remind h2{border-radius:0 16px 0 0}
 
 /* Sembunyikan tombol menu di desktop */
 @media(min-width:861px){.icon-btn.menu{display:none}}
+
+/* Menu sidebar */
+nav a:hover{background:#e8f2eb;color:#2f5a45}
+nav a.on,nav a.on:hover{background:#dcebe1;color:#2f5a45;box-shadow:inset 4px 0 0 #56856f;font-weight:600}
+nav a.on .ic{color:#2f5a45}
