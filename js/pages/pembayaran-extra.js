@@ -95,7 +95,7 @@
     const baris = [['Telah terima dari', p.nama || '-'], ['Kamar', k.nomor || '-'], ['Periode', K.bulan(b.periode)], ['Tanggal bayar', K.tgl(b.tanggal)], ['Metode', b.metode]];
     w.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Kuitansi ' + nomor + '</title><style>body{font-family:Arial,sans-serif;margin:32px;color:#222}h1{margin:0;font-size:22px}p{margin:2px 0;color:#555}table{width:100%;border-collapse:collapse;margin:22px 0}td{padding:8px 0;border-bottom:1px solid #ddd}td:first-child{width:40%;color:#555}.jml{font-size:24px;font-weight:700;margin:12px 0}.ttd{margin-top:50px;text-align:right}</style></head><body>' +
       '<h1>' + K.esc(kos.nama) + '</h1><p>' + K.esc(kos.alamat) + '</p><hr><h2>KUITANSI PEMBAYARAN <small>' + nomor + '</small></h2><table>' +
-      baris.map(r => '<tr><td>' + r[0] + '</td><td>' + K.esc(r[1]) + '</td></tr>').join('') + '</table><div class="jml">Jumlah: ' + K.rupiah(b.jumlah) + '</div><p>Status: ' + K.esc(b.status) + '</p><div class="ttd"><p>Pemilik kos</p><br><br><p>' + K.esc(DB.get('akun').nama) + '</p></div></body></html>');
+      baris.map(r => '<tr><td>' + r[0] + '</td><td>' + K.esc(r[1]) + '</td></tr>').join('') + '</table><div class="jml">Jumlah: ' + K.rupiah(b.jumlah) + '</div><p>Terbilang: <i>' + K.esc(Terbilang.rupiah(b.jumlah)) + '</i></p><p>Status: ' + K.esc(b.status) + '</p><div class="ttd"><p>Pemilik kos</p><br><br><p>' + K.esc(DB.get('akun').nama) + '</p></div></body></html>');
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
   }
   rows.addEventListener('click', e => { const t = e.target.closest('button[data-kwt]'); if (t) cetakKuitansi(Number(t.dataset.kwt)); });
