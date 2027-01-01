@@ -388,3 +388,7 @@ body[data-page="sewa"] .sewa-info{margin-bottom:16px;border-left:4px solid var(-
 body[data-page="sewa"] .sewa-info.aman{border-left-color:var(--g)}
 body[data-page="sewa"] .sewa-info .table-wrap{margin:0}
 body[data-page="sewa"] .kecil{padding:4px 10px;font-size:12.5px;margin-left:4px}
+
+/* Kartu tambahan di dashboard */
+.dash-extra{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.dash-extra{grid-template-columns:1fr}}
