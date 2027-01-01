@@ -133,8 +133,8 @@ h1,h2,h3{letter-spacing:-.01em}
 /* Kartu statistik */
 .stat{position:relative;overflow:hidden}
 .stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g);opacity:.85}
-.stat b{font-size:24px;font-weight:700}
-.stat small{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.stat b{font-size:24px;font-weight:700;line-height:1.25}
+.stat small{display:block;font-size:12px;font-weight:500;line-height:1.35;margin-top:2px}
 
 /* Sidebar */
 aside{box-shadow:2px 0 12px rgba(16,24,40,.04)}
