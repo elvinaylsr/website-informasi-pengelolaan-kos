@@ -354,3 +354,8 @@ body[data-page="kamar"] td{padding:15px 14px}
 body[data-page="kamar"] .badge{min-width:88px;text-align:center}
 body[data-page="kamar"] .b-ok{background:#d4eadc;color:#2f5a45}
 body[data-page="kamar"] .b-off{background:#e7ebe8;color:#4d5a52}
+
+/* Kamar: aksi */
+body[data-page="kamar"] .act .icon-btn{background:#f3f9f5;margin-left:4px}
+body[data-page="kamar"] .act .icon-btn:hover{background:#dcebe1}
+body[data-page="kamar"] .act .icon-btn.danger:hover{background:#f6e4e1}
