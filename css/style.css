@@ -369,3 +369,5 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 tbody tr:hover { background: rgba(0,0,0,.03); }
 
 textarea { resize: vertical; }
+
+img { max-width: 100%; }
