@@ -86,12 +86,12 @@ td,.badge{white-space:nowrap}
 .stat .ico{width:44px;height:44px;border-radius:12px}
 .stat b{font-size:22px}
 
-/* Ikon statistik beda warna tiap kartu */
-.cards .stat:nth-child(1) .ico{background:#e6eefd;color:#2563eb}
-.cards .stat:nth-child(2) .ico{background:#e3f5ea;color:#16a34a}
-.cards .stat:nth-child(3) .ico{background:#fdf0dc;color:#d97706}
-.cards .stat:nth-child(4) .ico{background:#eceafd;color:#4f46e5}
-.cards .stat:nth-child(5) .ico{background:#fde8ee;color:#e11d48}
+/* Ikon statistik nuansa sage */
+.cards .stat:nth-child(1) .ico{background:#dcebe1;color:#2f5a45}
+.cards .stat:nth-child(2) .ico{background:#e3f0e6;color:#3f7356}
+.cards .stat:nth-child(3) .ico{background:#edf5ee;color:#5f8a70}
+.cards .stat:nth-child(4) .ico{background:#d6e8df;color:#2f6256}
+.cards .stat:nth-child(5) .ico{background:#56856f;color:#fff}
 
 /* Tinggi dua kartu bawah dibuat sama */
 .split{align-items:stretch}
@@ -245,9 +245,9 @@ nav a:hover .ic{transform:translateX(2px)}
 .cards .stat:nth-child(2){animation-delay:.05s}.cards .stat:nth-child(3){animation-delay:.1s}
 .cards .stat:nth-child(4){animation-delay:.15s}.cards .stat:nth-child(5){animation-delay:.2s}
 
-.cards .stat:nth-child(1)::after{background:#2563eb}.cards .stat:nth-child(2)::after{background:#16a34a}
-.cards .stat:nth-child(3)::after{background:#d97706}.cards .stat:nth-child(4)::after{background:#4f46e5}
-.cards .stat:nth-child(5)::after{background:#e11d48}
+.cards .stat:nth-child(1)::after{background:#3f6b55}.cards .stat:nth-child(2)::after{background:#56856f}
+.cards .stat:nth-child(3)::after{background:#8fb3a0}.cards .stat:nth-child(4)::after{background:#4f8577}
+.cards .stat:nth-child(5)::after{background:#2f5a45}
 
 .skel{background:linear-gradient(90deg,#eef1ee 25%,#f7f9f6 50%,#eef1ee 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px;min-height:16px}
 @keyframes sh{to{background-position:-200% 0}}
