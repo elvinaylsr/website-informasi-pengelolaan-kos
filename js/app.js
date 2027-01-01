@@ -28,7 +28,13 @@
   const today = () => fmt(new Date());
   const tgl = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
   const bulan = s => s ? new Date(s + '-01T00:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '-';
-  const addMonths = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setMonth(d.getMonth() + Number(n)); return fmt(d); };
+  const addMonths = (s, n) => {
+  const d = new Date(s + 'T00:00:00'), hari = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + Number(n));
+  d.setDate(Math.min(hari, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+  return fmt(d);
+  };
   const BADGE = { Terisi: 'ok', Kosong: 'off', Perawatan: 'warn', Aktif: 'ok', Selesai: 'off', Dibatalkan: 'bad', Lunas: 'ok', 'Belum Lunas': 'warn' };
   const badge = t => '<span class="badge b-' + (BADGE[t] || 'off') + '">' + esc(t) + '</span>';
   const find = (key, id) => DB.get(key).find(r => r.id === Number(id)) || {};
