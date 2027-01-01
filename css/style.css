@@ -294,3 +294,7 @@ input:user-valid{border-color:var(--g)}
 }
 
 @media print{aside,.menu,.btn,.toolbar{display:none}main{margin:0;padding:0}.card{box-shadow:none}}
+
+/* Perbaikan: teks input login tidak terlihat saat perangkat mode gelap */
+body.auth .ipt input{color:#27312a;-webkit-text-fill-color:#27312a;caret-color:#27312a}
+body.auth .ipt input::placeholder{color:#8a948c;-webkit-text-fill-color:#8a948c}
