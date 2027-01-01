@@ -382,3 +382,9 @@ body[data-page="kamar"] .hun-bar span{font-weight:600;min-width:38px;text-align:
 body[data-page="kamar"] tfoot th{border-top:2px solid var(--bd);padding:12px 14px;text-align:left;text-transform:none;font-size:14px;color:var(--tx)}
 body[data-page="kamar"] .hun-siap{padding:12px 18px 16px;color:var(--mu);border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 body[data-page="kamar"] .chip-m{background:var(--gl);color:var(--gd);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
+
+/* Daftar sewa yang perlu ditindaklanjuti pada halaman penyewaan */
+body[data-page="sewa"] .sewa-info{margin-bottom:16px;border-left:4px solid var(--amb)}
+body[data-page="sewa"] .sewa-info.aman{border-left-color:var(--g)}
+body[data-page="sewa"] .sewa-info .table-wrap{margin:0}
+body[data-page="sewa"] .kecil{padding:4px 10px;font-size:12.5px;margin-left:4px}
