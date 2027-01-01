@@ -367,3 +367,5 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 button:disabled { opacity: .55; cursor: not-allowed; }
 
 tbody tr:hover { background: rgba(0,0,0,.03); }
+
+textarea { resize: vertical; }
