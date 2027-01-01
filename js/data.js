@@ -11,6 +11,12 @@
     penghuni: [],
     sewa: [],
     bayar: [],
+    keluhan: [
+      { id: 1, penghuniId: 1, judul: 'Lampu kamar mati total', kategori: 'Listrik', prioritas: 'Tinggi', status: 'Baru', tanggal: ago(1), tglSelesai: '', catatan: '' },
+      { id: 2, penghuniId: 2, judul: 'AC kurang dingin', kategori: 'Listrik', prioritas: 'Sedang', status: 'Diproses', tanggal: ago(6), tglSelesai: '', catatan: 'Teknisi AC dijadwalkan akhir pekan' },
+      { id: 3, penghuniId: 3, judul: 'Keran wastafel bocor', kategori: 'Air', prioritas: 'Sedang', status: 'Selesai', tanggal: ago(14), tglSelesai: ago(11), catatan: 'Karet keran sudah diganti' },
+      { id: 4, penghuniId: 4, judul: 'Kunci pintu agak macet', kategori: 'Keamanan', prioritas: 'Rendah', status: 'Selesai', tanggal: ago(30), tglSelesai: ago(27), catatan: 'Engsel dan kunci diberi pelumas' }
+    ],
     profil: { nama: 'Kos Melati', alamat: 'Jl. Teuku Umar No. 12, Bandar Lampung', deskripsi: 'Kos nyaman dan bersih, dekat kampus dan pusat kota. Tersedia parkir motor dan WiFi.', foto: '' },
     akun: { nama: 'Budi Santoso', email: 'budi@email.com', hp: '081200000000', password: '' }
   };
