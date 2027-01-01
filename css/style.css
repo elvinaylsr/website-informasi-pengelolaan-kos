@@ -292,3 +292,9 @@ input:user-valid{border-color:var(--g)}
 /* Perbaikan: teks input login tidak terlihat saat perangkat mode gelap */
 body.auth .ipt input{color:#27312a;-webkit-text-fill-color:#27312a;caret-color:#27312a}
 body.auth .ipt input::placeholder{color:#8a948c;-webkit-text-fill-color:#8a948c}
+
+/* Header dashboard */
+body[data-page="dashboard"] .top{border-bottom:1px solid var(--bd);margin-bottom:24px}
+body[data-page="dashboard"] .top h1{font-size:26px;font-weight:700;color:#2f5a45}
+body[data-page="dashboard"] .top p{font-size:13.5px;margin-top:2px}
+@media(max-width:480px){body[data-page="dashboard"] .top h1{font-size:21px}}
