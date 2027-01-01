@@ -11,7 +11,13 @@
       { k: 'tglMasuk', label: 'Tanggal Masuk', type: 'date' }, { k: 'durasi', label: 'Masa Sewa (bulan)', type: 'number', min: 1 },
       { k: 'status', label: 'Status', type: 'select', full: true, options: () => K.opts(['Aktif', 'Selesai', 'Dibatalkan']) }],
     defaults: () => ({ tglMasuk: K.today(), durasi: 6, status: 'Aktif' }),
-    validate: d => !d.penghuniId ? 'Pilih penghuni terlebih dahulu (tambahkan di halaman Penghuni)' : d.durasi < 1 ? 'Masa sewa minimal 1 bulan' : null,
+        validate: (d, item) => {
+      if (!d.penghuniId) return 'Pilih penghuni terlebih dahulu (tambahkan di halaman Penghuni)';
+      if (d.durasi < 1) return 'Masa sewa minimal 1 bulan';
+      d.kamarId = item && item.penghuniId === d.penghuniId && item.kamarId ? item.kamarId : ph(d.penghuniId).kamarId;
+      if (!d.kamarId) return 'Penghuni belum punya kamar';
+      return null;
+    },
     canDelete: r => DB.get('bayar').some(b => b.sewaId === r.id) ? 'Penyewaan memiliki riwayat pembayaran' : null
   });
 })();
