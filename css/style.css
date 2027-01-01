@@ -307,3 +307,8 @@ body[data-page="dashboard"] .top p{font-size:13.5px;margin-top:2px}
 /* Okupansi */
 body[data-page="dashboard"] .card.pad .bar{height:12px}
 body[data-page="dashboard"] .card.pad>b{font-size:15px;color:#2f5a45;margin-right:6px}
+
+/* Status kamar */
+body[data-page="dashboard"] .room.ok{background:#e3f0e6;border-color:#b9d5c3}
+body[data-page="dashboard"] .room:not(.ok):not(.warn){background:#f8faf9;border-color:#a9bfb1}
+body[data-page="dashboard"] .room b{color:#2f5a45}
