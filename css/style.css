@@ -349,3 +349,8 @@ body[data-page="kamar"] .toolbar .btn{border-radius:99px}
 /* Kamar: tabel */
 body[data-page="kamar"] th{background:#e8f2eb;color:#2f5a45}
 body[data-page="kamar"] td{padding:15px 14px}
+
+/* Kamar: status */
+body[data-page="kamar"] .badge{min-width:88px;text-align:center}
+body[data-page="kamar"] .b-ok{background:#d4eadc;color:#2f5a45}
+body[data-page="kamar"] .b-off{background:#e7ebe8;color:#4d5a52}
