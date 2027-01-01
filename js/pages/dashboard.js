@@ -25,13 +25,13 @@
   }
   function pengingat() {
     const hari = parse(K.today()), hasil = [];
-    DB.get('sewa').filter(s => s.status === 'Aktif').forEach(s => {
+    DB.get('sewa').filter(s => s.status !== 'Dibatalkan').forEach(s => {
       const lunas = by.filter(b => b.sewaId === s.id && b.status === 'Lunas').map(b => b.periode);
       const p = K.find('penghuni', s.penghuniId) || {}, k = K.find('kamar', p.kamarId) || {};
       let telat = 0, pertama = null;
       for (let i = 0; i < s.durasi; i++) {
         const due = jatuhTempo(s.tglMasuk, i), periode = fmt(due).slice(0, 7);
-        if (lunas.indexOf(periode) !== -1) continue;
+        if (s.status === 'Selesai' && fmt(due) >= (s.tglSelesai || fmt(due))) break;
         const sisa = Math.round((due - hari) / 86400000);
         if (sisa < 0) { telat++; if (!pertama) pertama = { due: due, periode: periode, sisa: sisa }; }
         else { if (!pertama && sisa <= HARI_SIAP) pertama = { due: due, periode: periode, sisa: sisa }; break; }
