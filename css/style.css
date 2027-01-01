@@ -392,3 +392,8 @@ body[data-page="sewa"] .kecil{padding:4px 10px;font-size:12.5px;margin-left:4px}
 /* Kartu tambahan di dashboard */
 .dash-extra{grid-template-columns:1fr 1fr}
 @media(max-width:900px){.dash-extra{grid-template-columns:1fr}}
+
+/* Kartu cadangan pada halaman pengaturan */
+body[data-page="setting"] .masalah{margin:8px 0 0 18px}
+body[data-page="setting"] .masalah li{margin:3px 0}
+body[data-page="setting"] #cadangan label.btn{cursor:pointer}

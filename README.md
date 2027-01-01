@@ -28,6 +28,12 @@ Karena itu kami membuat KosKu sebagai alat bantu sederhana supaya pengelolaan ko
 - **Pembayaran.** Catat pembayaran, filter berdasarkan status, tandai transaksi menjadi lunas, dan ekspor ke file CSV yang bisa dibuka di Excel.
 - **Profil kos dan pengaturan akun.** Atur nama, alamat, deskripsi, foto kos, data akun, dan password.
 - **Halaman admin.** Ada halaman login admin yang terpisah dari pemilik kos.
+- **Laporan keuangan.** Rekap pemasukan per bulan dan per tahun, grafik batang, ekspor CSV, dan cetak laporan.
+- **Keluhan penghuni.** Catat kerusakan atau gangguan, atur prioritas, majukan status (Baru, Diproses, Selesai), filter, dan ekspor ke CSV. Keluhan yang melewati batas waktu ditandai.
+- **Hunian per tipe kamar.** Di halaman Kamar ada ringkasan kamar terisi, kosong, dan perawatan per tipe, beserta pendapatan yang belum terisi.
+- **Masa sewa.** Sewa yang segera atau sudah berakhir muncul di halaman Penyewaan dan dashboard, lengkap dengan tombol perpanjang dan selesaikan.
+- **Kuitansi dengan terbilang.** Jumlah pembayaran pada kuitansi ikut ditulis dengan huruf, misalnya "Sembilan ratus ribu rupiah".
+- **Cadangkan dan pulihkan data.** Seluruh data bisa diunduh sebagai berkas JSON dan dipulihkan lagi lewat menu Pengaturan.
 - **Tampilan responsif.** Bisa dibuka dengan nyaman di HP maupun laptop.
 
 ## Teknologi
@@ -100,6 +106,10 @@ Kalau ada halaman yang tampil tidak semestinya, coba buka lewat server lokal, mi
 3. Buat **penyewaan** untuk penghuni tersebut (tanggal masuk dan lama sewa).
 4. Catat **pembayaran** untuk penyewaan itu.
 5. Lihat **dashboard** untuk memantau hunian dan tagihan yang perlu perhatian.
+
+## Pengujian Otomatis
+
+Aturan perhitungan dan validasi dipisah dari tampilan sehingga bisa diuji tanpa server. Buka `tests/index.html` di browser, lalu semua tes di folder `tests/` dijalankan dan hasilnya ditampilkan di halaman. Tes mencakup validasi penghuni dan pembayaran, rekap keuangan, keluhan, hunian kamar, masa sewa, terbilang, dan cadangan data.
 
 ## Catatan
 
