@@ -312,3 +312,7 @@ body[data-page="dashboard"] .card.pad>b{font-size:15px;color:#2f5a45;margin-righ
 body[data-page="dashboard"] .room.ok{background:#e3f0e6;border-color:#b9d5c3}
 body[data-page="dashboard"] .room:not(.ok):not(.warn){background:#f8faf9;border-color:#a9bfb1}
 body[data-page="dashboard"] .room b{color:#2f5a45}
+
+/* Pembayaran terbaru */
+body[data-page="dashboard"] .split th{background:#e8f2eb;color:#2f5a45}
+body[data-page="dashboard"] .split td{padding:14px}
