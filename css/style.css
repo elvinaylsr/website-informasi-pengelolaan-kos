@@ -372,3 +372,13 @@ body[data-page="keluhan"] .chip.on{background:var(--gl);border-color:#cfdccf;col
 body[data-page="keluhan"] .kat{margin-top:16px}
 body[data-page="keluhan"] .kat-baris{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;margin-top:10px}
 body[data-page="keluhan"] .kat-baris b{text-align:right}
+
+/* Ringkasan hunian per tipe pada halaman kamar */
+body[data-page="kamar"] .hunian{margin-bottom:16px}
+body[data-page="kamar"] .hunian .table-wrap{margin:0}
+body[data-page="kamar"] .hun-bar{display:flex;align-items:center;gap:8px;min-width:120px}
+body[data-page="kamar"] .hun-bar .bar{flex:1}
+body[data-page="kamar"] .hun-bar span{font-weight:600;min-width:38px;text-align:right}
+body[data-page="kamar"] tfoot th{border-top:2px solid var(--bd);padding:12px 14px;text-align:left;text-transform:none;font-size:14px;color:var(--tx)}
+body[data-page="kamar"] .hun-siap{padding:12px 18px 16px;color:var(--mu);border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body[data-page="kamar"] .chip-m{background:var(--gl);color:var(--gd);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
