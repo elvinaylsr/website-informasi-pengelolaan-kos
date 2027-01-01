@@ -322,3 +322,6 @@ body[data-page="dashboard"] .cards{gap:16px}
 body[data-page="dashboard"] .split{gap:20px}
 body[data-page="dashboard"] .card{border-radius:16px}
 body[data-page="dashboard"] .remind h2{border-radius:0 16px 0 0}
+
+/* Sembunyikan tombol menu di desktop */
+@media(min-width:861px){.icon-btn.menu{display:none}}
