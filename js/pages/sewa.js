@@ -1,6 +1,13 @@
 (function () {
   'use strict';
   const ph = id => K.find('penghuni', id);
+    /* Lepas kamar dari penghuni jika tidak ada sewa aktif lain */
+  const kosongkanKamar = (d, item) => {
+    const masihAktif = DB.get('sewa').some(s => s.penghuniId === d.penghuniId && s.status === 'Aktif' && (!item || s.id !== item.id));
+    if (masihAktif) return;
+    const semua = DB.get('penghuni'), p = semua.find(x => x.id === d.penghuniId);
+    if (p && p.kamarId === d.kamarId) { p.kamarId = ''; DB.set('penghuni', semua); }
+  };
   K.crud({
     key: 'sewa', title: 'Penyewaan', addLabel: 'Tambah Penyewaan', label: r => 'Sewa ' + (ph(r.penghuniId).nama || ''),
     text: r => [ph(r.penghuniId).nama, K.find('kamar', ph(r.penghuniId).kamarId).nomor, r.status].join(' '),
@@ -16,6 +23,8 @@
       if (d.durasi < 1) return 'Masa sewa minimal 1 bulan';
       d.kamarId = item && item.penghuniId === d.penghuniId && item.kamarId ? item.kamarId : ph(d.penghuniId).kamarId;
       if (!d.kamarId) return 'Penghuni belum punya kamar';
+            d.tglSelesai = d.status === 'Selesai' ? (item && item.tglSelesai) || K.today() : '';
+      if (d.status !== 'Aktif') kosongkanKamar(d, item);
       return null;
     },
     canDelete: r => DB.get('bayar').some(b => b.sewaId === r.id) ? 'Penyewaan memiliki riwayat pembayaran' : null
